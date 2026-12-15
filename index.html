@@ -264,10 +264,14 @@
       color: inherit;
     }
 
-    /* the author's name stays in the text colour, at the top and in the footer */
-    html.colour a.author-link,
-    html.colour .site-footer a.author-link {
+    /* the author's name stays in the text colour at the top; in the footer
+       it is gold, as the links on the bands are */
+    html.colour a.author-link {
       color: inherit;
+    }
+
+    html.colour .site-footer a.author-link {
+      color: var(--inverse-link);
     }
 
     /* custom cursor: a small outlined dart; filled over things you can click */
@@ -2681,7 +2685,9 @@
             <section id="context" class="in-band band-alt" data-toc="off">
               <h2><a class="heading-link" href="#context">Context</a></h2>
 
-              <p>In <a href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener"><em>Solving the Generator Functions of Existential Risk</em></a> (Civilisation Emerging, 2017), Daniel Schmachtenberger claims that ‘all (human induced) existential and catastrophic risks are symptoms of underlying generator functions’, principally ‘rivalrous dynamics multiplied by exponential technology’. Schmachtenberger has correctly identified ‘generator functions’ &ndash; where a specific input causes a specific output &ndash; just, not the most fundamental. There is a deeper level of diagnosis relating to what I call generative conditions.</p>
+              <p>In <a href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener"><em>Solving the Generator Functions of Existential Risk</em></a> (Civilisation Emerging, 2017), Daniel Schmachtenberger claims that ‘all (human induced) existential and catastrophic risks are symptoms of two underlying generator functions’, principally ‘rivalrous (win-lose) games multiplied by exponential technology’. Schmachtenberger has correctly identified ‘generator functions’ &ndash; where a specific input causes a specific output &ndash; just, not the most fundamental. There is a deeper level of diagnosis relating to what I call generative conditions.</p>
+
+              <p>I have previously written about this here: <a href="https://globalmaximum.substack.com/p/generators-of-generators" target="_blank" rel="noopener"><em>Solving the Generator Functions (of the Generator Functions) of Existential Risk</em></a></p>
             </section>
 
             <section id="intro" data-toc="off">
