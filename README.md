@@ -1,0 +1,1 @@
+# fundamentalconflict.theory
