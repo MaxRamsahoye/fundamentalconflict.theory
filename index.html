@@ -529,6 +529,12 @@
       transition: opacity 0.8s ease-in-out;
     }
 
+    /* on the dark theme: its black, with white lines, as its favicon */
+    html[data-theme="dark"] .loader {
+      background: #000000;
+      color: #ffffff;
+    }
+
     .loader.loader-done {
       opacity: 0;
       pointer-events: none;
@@ -1807,12 +1813,19 @@
     }
 
     /* the Overview's keywords, set apart below its last paragraph */
-    #overview .overview-keywords {
+    :is(#overview, #context) .overview-keywords {
       margin-top: 40px;
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 16px;
       line-height: 1.8;
       letter-spacing: 0.02em;
+    }
+
+    /* a link in a line set as the keywords: at their weight */
+    :is(#overview, #context) .overview-keywords a,
+    :is(#overview, #context) .overview-keywords a :is(em, i) {
+      font-weight: 400;
+      -webkit-text-stroke: 0;
     }
 
     .sidenote-label {
@@ -2687,7 +2700,7 @@
 
               <p>In <a href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener"><em>Solving the Generator Functions of Existential Risk</em></a> (Civilisation Emerging, 2017), Daniel Schmachtenberger claims that ‘all (human induced) existential and catastrophic risks are symptoms of two underlying generator functions’, principally ‘rivalrous (win-lose) games multiplied by exponential technology’. Schmachtenberger has correctly identified ‘generator functions’ &ndash; where a specific input causes a specific output &ndash; just, not the most fundamental. It can equally be asked what is generating this? There is a deeper level of diagnosis relating to what I call generative conditions.</p>
 
-              <p>I have previously written about this here: <a href="https://globalmaximum.substack.com/p/generators-of-generators" target="_blank" rel="noopener"><em>Solving the Generator Functions (of the Generator Functions) of Existential Risk</em></a></p>
+              <p class="overview-keywords">I have previously written about this here: <a href="https://globalmaximum.substack.com/p/generators-of-generators" target="_blank" rel="noopener"><em>Solving the Generator Functions (of the Generator Functions) of Existential Risk</em></a></p>
             </section>
 
             <section id="intro" data-toc="off">
