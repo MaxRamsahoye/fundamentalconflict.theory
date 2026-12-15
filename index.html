@@ -1950,7 +1950,7 @@
       font-size: clamp(16px, calc((100vw - 48px) / 20), 22px);
       line-height: 1.35;
       text-wrap: balance;
-      /* Hobbes's line set across two balanced lines */
+      /* Heraclitus's line, balanced if it breaks */
       max-width: 720px;
 }
 
@@ -2700,7 +2700,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
       <div class="footer-head">
-      <p class="footer-subtitle" title="Thomas Hobbes, Leviathan (1651)"><em><span class="hang">“</span>During the time men live without a common power to keep them all in awe, they are in that condition which is called war”</em></p>
+      <p class="footer-subtitle" title="Heraclitus, Fragment 53"><em><span class="hang">“</span>War is the father of all and king of all”</em></p>
       <p class="footer-title"><a class="heading-link" href="./">fundamentalconflict.theory</a></p>
       <p class="footer-author">A project by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a> on macrohistory &amp; civilisational mechanics</p>
       </div>
@@ -3245,13 +3245,16 @@
         var isWide = scrollTop > 10;
         document.body.classList.toggle('wide', isWide);
         document.body.classList.toggle('past-overview', pastOverviewRule);
-        // the name in the top-left corner: shown from section 1 on (with the
-        // contents menu), until the footer reaches it; light while a band is
-        // beneath it
+        // the name in the top-left corner: shown only over the canvas, once
+        // the last of the bands at the top has scrolled up past it, until
+        // the footer reaches it
         var footerAtTop = footerEl.getBoundingClientRect().top < 110;
-        var sectionOne = document.getElementById('mechanics');
-        var fromSectionOne = sectionOne ? sectionOne.getBoundingClientRect().top < window.innerHeight * 0.5 : scrollTop > 120;
-        document.body.classList.toggle('corner-shown', fromSectionOne && !footerAtTop);
+        var bandsBottom = 0;
+        Array.prototype.forEach.call(document.querySelectorAll('.article-header, #overview, .in-band'), function (b) {
+          bandsBottom = Math.max(bandsBottom, b.getBoundingClientRect().bottom);
+        });
+        var overCanvas = bandsBottom < 20;
+        document.body.classList.toggle('corner-shown', overCanvas && !footerAtTop);
         var onBand = Array.prototype.some.call(document.querySelectorAll('#overview, .in-band'), function (b) {
           var r = b.getBoundingClientRect();
           return r.top <= 45 && r.bottom >= 45;
