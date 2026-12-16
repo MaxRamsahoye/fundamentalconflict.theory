@@ -141,8 +141,6 @@ const CSS = `
     });
     // headings lose their self-links, keeping their text
     body.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
-    // the Introduction's heading is not shown on the site, so not here either
-    body.querySelectorAll('#intro > h2').forEach((h) => h.remove());
     const sections = Array.from(body.children);
     // the sections in the Overview's band, kept together as the lead-in
     let n = 0;
