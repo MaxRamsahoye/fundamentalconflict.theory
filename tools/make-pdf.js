@@ -155,8 +155,14 @@ const CSS = `
       title: title.innerHTML,
       titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
       subtitle: q('.article-subtitle').innerHTML,
-      // the Overview and the sections after it in the band (Context) together on one page
-      bandPages: n ? [html(sections.slice(0, n))] : [],
+      // the Overview and the sections after it in the band: a page for each
+      // headed section, a section without a heading (the opening quote) kept
+      // on the page before it
+      bandPages: sections.slice(0, n).reduce((pages, s) => {
+        if (!pages.length || s.querySelector(':scope > h2')) pages.push([]);
+        pages[pages.length - 1].push(s);
+        return pages;
+      }, []).map(html),
       rest: html(sections.slice(n)),
       notes: notes,
     };

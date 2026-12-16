@@ -2378,6 +2378,15 @@
       margin-bottom: 44px;
     }
 
+    /* the opening quote in a band of its own: the band pads it */
+    .article-body section.in-band > .epigraph {
+      margin: 0 0 0 2em;
+    }
+
+    .article-body section.in-band .epigraph figcaption {
+      color: color-mix(in srgb, var(--inverse-ink) 65%, transparent);
+    }
+
     .article-body .epigraph + .epigraph {
       margin-top: 44px;
     }
@@ -2682,7 +2691,7 @@
 
           <div class="article-body">
             <section id="overview" data-toc="off">
-              <button class="next-screen next-screen-overview" type="button" data-target="context" aria-label="Continue to the next section">
+              <button class="next-screen next-screen-overview" type="button" data-target="epigraph" aria-label="Continue to the next section">
                 <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
                 <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
               </svg>
@@ -2695,7 +2704,14 @@
               <p class="overview-keywords">conflict theory · multi-polar dynamics · material scarcity · cultural divergence · macrosecurity</p>
             </section>
 
-            <section id="context" class="in-band band-alt" data-toc="off">
+            <section id="epigraph" class="in-band band-alt" data-toc="off">
+              <figure class="epigraph">
+                <blockquote><p>‘Modern war is merciless, it does not spare pregnant women or infants; it is indiscriminate killing and destroying. It does not respect the rights of neutrals. Millions are killed, enslaved, or expelled from the dwelling places in which their ancestors lived for centuries. Nobody can foretell what will happen in the next chapter of this endless struggle. This has little to do with the atomic bomb. The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest. It is probable that scientists will discover some methods of defense against the atomic bomb. But this will not alter things, it will merely prolong for a short time the process of the complete destruction of civilization.’</p></blockquote>
+                <figcaption>&mdash; Ludwig von Mises <em>Human Action</em> (1st ed. p.828; 3rd ed. p.832)</figcaption>
+              </figure>
+            </section>
+
+            <section id="context" class="in-band" data-toc="off">
               <h2><a class="heading-link" href="#context">Context</a></h2>
 
               <p>In <a href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener"><em>Solving the Generator Functions of Existential Risk</em></a> (Civilisation Emerging, 2017), Daniel Schmachtenberger claims that ‘all (human induced) existential and catastrophic risks are symptoms of two underlying generator functions’, principally ‘rivalrous (win-lose) games multiplied by exponential technology’. Schmachtenberger has correctly identified a ‘generator function’ &ndash; where a specific input causes a specific output &ndash; just, not the most fundamental. It can equally be asked what is generating rivalrous dynamics? There is a deeper level of diagnosis relating to what I call generative conditions.</p>
@@ -2703,14 +2719,6 @@
               <p class="overview-keywords">I have previously written about this here: <a href="https://globalmaximum.substack.com/p/generators-of-generators" target="_blank" rel="noopener"><em>Solving the Generator Functions (of the Generator Functions) of Existential Risk</em></a></p>
             </section>
 
-            <section id="intro" data-toc="off">
-              <h2><a class="heading-link" href="#intro">Introduction</a></h2>
-
-              <figure class="epigraph">
-                <blockquote><p>‘Modern war is merciless, it does not spare pregnant women or infants; it is indiscriminate killing and destroying. It does not respect the rights of neutrals. Millions are killed, enslaved, or expelled from the dwelling places in which their ancestors lived for centuries. Nobody can foretell what will happen in the next chapter of this endless struggle. This has little to do with the atomic bomb. The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest. It is probable that scientists will discover some methods of defense against the atomic bomb. But this will not alter things, it will merely prolong for a short time the process of the complete destruction of civilization.’</p></blockquote>
-                <figcaption>&mdash; Ludwig von Mises <em>Human Action</em> (1st ed. p.828; 3rd ed. p.832)</figcaption>
-              </figure>
-            </section>
 
 
 
