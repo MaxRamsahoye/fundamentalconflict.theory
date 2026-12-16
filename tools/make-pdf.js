@@ -106,7 +106,8 @@ const CSS = `
   .epigraph blockquote { margin: 0; padding: 0; border: 0; font-size: 15pt; line-height: 1.38; font-style: italic; }
   .epigraph blockquote strong { font-style: italic; }
   .epigraph figcaption { margin-top: 11pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #777; }
-  .epigraph + p { margin-top: 30pt; }
+  /* the Introduction's epigraph: room below its heading, the text straight after it */
+  #intro > h2 + .epigraph { margin-top: 18pt; margin-bottom: 9pt; }
   /* the quotations in the notes, set off on lines of their own */
   .sn-q { display: block; margin: 3pt 0 3pt 1.2em; font-style: italic; }
   /* the notes, numbered as in the text, at the end */
