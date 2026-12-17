@@ -72,7 +72,7 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', '']];
+    var pages = [['Article', ''], ['Diagrams', 'diagram/']];
     var sectionOf = {};
     var nav = document.createElement('nav');
     nav.className = 'top-nav';

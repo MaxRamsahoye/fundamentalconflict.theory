@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Diagrams and typologies of fundamental conflict theory: from its generative conditions to existential risk.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=4" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=4">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=4">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=4">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('fct.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('fct.themeSystem') !== sys) { t = null; localStorage.removeItem('fct.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('fct.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // gold links (c): on by default
+      if (localStorage.getItem('fct.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): the cover’s navy by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('fct.bandColour') || 'purple';
+      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Diagrams &amp; Typologies — Fundamental Conflict Theory</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fundamental Conflict Theory">
+  <meta property="og:title" content="Diagrams &amp; Typologies — Fundamental Conflict Theory">
+  <meta property="og:description" content="Diagrams and typologies of fundamental conflict theory: from its generative conditions to existential risk.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/fundamentalconflict.theory/diagram/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/fundamentalconflict.theory/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fundamental Conflict Theory: Generative Conditions of Multi-Polar Dynamics, by Max Ramsahoye">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=0cd01b6e" rel="stylesheet">
+  <style>
+    /* with no band, the corner controls and the top menu keep the page's
+       own colours whatever the band setting */
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+      --link-blue: #8b6f2d;
+    }
+
+    /* the diagrams' own colours: navy for the generative conditions, gold
+       for what follows from them, hairlines in the text's colour */
+    :root {
+      --d-line: rgba(0, 0, 0, 0.28);
+      --d-soft: rgba(29, 42, 58, 0.06);
+      --d-mid: rgba(29, 42, 58, 0.14);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #8b6f2d;
+    }
+    html[data-theme="dark"] {
+      --d-line: rgba(255, 255, 255, 0.3);
+      --d-soft: rgba(244, 238, 223, 0.05);
+      --d-mid: rgba(244, 238, 223, 0.11);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #f2c14e;
+    }
+
+    .diagram-top {
+      margin-bottom: 64px;
+    }
+
+    .diagram-desc {
+      max-width: 760px;
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    /* the site's name in the top-right corner */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: absolute;
+      z-index: 10;
+      top: 32px;
+      right: 40px;
+      left: auto;
+      bottom: auto;
+      margin: 0;
+      text-align: right;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 26px;
+        right: 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 22px;
+      }
+    }
+
+    /* the views: one at a time, chosen from the tabs */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin: 48px 0 0;
+      font-family: var(--mono-caps);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .view-tabs button {
+      padding: 0 0 4px;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .view-tabs button:hover {
+      color: var(--canvas-ink);
+    }
+    .view-tabs button[aria-selected="true"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--d-accent);
+    }
+
+    .d-view {
+      width: var(--wide-col);
+      margin: 0 0 120px calc((100% - var(--wide-col)) / 2);
+    }
+    .d-view[hidden] {
+      display: none;
+    }
+    .d-view > h2 {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    html.serif-headings .d-view > h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 32px;
+    }
+    .view-desc {
+      max-width: 760px;
+      margin: 0 0 48px;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .d-source {
+      max-width: 760px;
+      margin: 40px 0 0;
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .d-source a {
+      color: inherit;
+    }
+
+    /* small capitals labels */
+    .d-label {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- the chain: a stage on each row, its parts as boxes ---------- */
+    .chain {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      column-gap: 32px;
+    }
+    .c-label {
+      align-self: center;
+      margin: 0;
+      text-align: right;
+    }
+    .c-boxes {
+      display: grid;
+      grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+      gap: 14px;
+    }
+    .c-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 72px;
+      box-sizing: border-box;
+      padding: 14px 18px;
+      border: 1.5px solid var(--d-line);
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .c-box small {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+    .c-root .c-box {
+      border-color: var(--d-deep);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .c-risk .c-box {
+      border-color: var(--d-accent);
+    }
+    .c-exit .c-box {
+      border-style: dashed;
+      border-color: var(--d-accent);
+      background: var(--d-soft);
+    }
+    /* the arrows between the stages, with what joins them */
+    .c-arrow {
+      grid-column: 2;
+      position: relative;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c-arrow::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 10px;
+      left: 50%;
+      border-left: 1.5px solid var(--d-line);
+    }
+    .c-arrow::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid var(--d-line);
+      border-bottom: 1.5px solid var(--d-line);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .c-arrow span {
+      position: relative;
+      z-index: 1;
+      padding: 2px 10px;
+      background: var(--canvas-bg);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+    }
+    .c-arrow.c-ai span {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--d-accent);
+    }
+    .c-break {
+      grid-column: 1 / -1;
+      height: 56px;
+    }
+    .c-note {
+      grid-column: 2;
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .chain {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .c-label {
+        margin: 0 0 10px;
+        text-align: left;
+      }
+      .c-arrow,
+      .c-note {
+        grid-column: 1;
+      }
+      .c-box {
+        min-height: 60px;
+        padding: 12px 10px;
+        font-size: 16px;
+      }
+      .c-box small {
+        font-size: 15px;
+      }
+      .c-boxes.wrap3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ---------- the levels: strata, the deepest last ---------- */
+    .levels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .l-tier {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: center;
+      padding: 30px 32px;
+    }
+    .l-tier:nth-of-type(1) { background: var(--d-soft); }
+    .l-tier:nth-of-type(2) { background: var(--d-mid); }
+    .l-tier:nth-of-type(3) {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .l-tier:nth-of-type(3) .d-label {
+      color: rgba(244, 238, 223, 0.7);
+    }
+    .l-tier .d-label span {
+      display: block;
+      margin-top: 6px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .l-text {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .l-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 32px 14px calc(200px + 64px);
+      font-size: 18px;
+      font-style: italic;
+    }
+    .l-link::before {
+      content: '\2191';
+      font-style: normal;
+      color: var(--d-accent);
+    }
+    @media (max-width: 760px) {
+      .l-tier {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 10px;
+        padding: 24px 20px;
+      }
+      .l-text {
+        font-size: 19px;
+      }
+      .l-link {
+        padding: 12px 20px;
+        font-size: 17px;
+      }
+    }
+
+    /* ---------- the typologies: tables ---------- */
+    .typology {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .typology caption {
+      caption-side: bottom;
+      padding-top: 24px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .typology th,
+    .typology td {
+      padding: 20px 20px 20px 0;
+      border-bottom: 1px solid var(--d-line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .typology thead th {
+      padding-top: 0;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--canvas-ink);
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .typology tbody th {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .typology tbody th small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0;
+    }
+    .typology .t-fct {
+      background: var(--d-soft);
+      padding-left: 20px;
+    }
+    .typology thead .t-fct {
+      background: none;
+      color: var(--d-accent);
+    }
+    .typology col.t-head { width: 22%; }
+    @media (max-width: 760px) {
+      .typology th,
+      .typology td {
+        padding: 14px 12px 14px 0;
+        font-size: 17px;
+      }
+      .typology tbody th {
+        font-size: 16px;
+      }
+      .typology tbody th small {
+        font-size: 15px;
+      }
+      .typology .t-fct {
+        padding-left: 12px;
+      }
+      .typology col.t-head { width: 28%; }
+    }
+  </style>
+</head>
+<body class="no-band">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+
+  <main class="page-main">
+    <div class="diagram-top wide-top">
+    <h1 class="page-title"><a class="heading-link title-top" href="#">Diagrams &amp; Typologies</a></h1>
+    <p class="diagram-desc">Four ways of seeing fundamental conflict theory: the chain from its generative conditions to existential risk, the levels of diagnosis beneath rivalrous dynamics, the three domains of conflict, and the two responses to them.</p>
+    <div class="view-tabs" role="tablist" aria-label="Diagrams">
+      <button type="button" role="tab" id="tab-chain" aria-controls="chain" aria-selected="true">The Chain</button>
+      <button type="button" role="tab" id="tab-levels" aria-controls="levels" aria-selected="false">The Levels</button>
+      <button type="button" role="tab" id="tab-domains" aria-controls="domains" aria-selected="false">The Domains</button>
+      <button type="button" role="tab" id="tab-responses" aria-controls="responses" aria-selected="false">The Responses</button>
+    </div>
+    </div>
+
+    <section class="d-view" id="chain" role="tabpanel" aria-labelledby="tab-chain">
+      <h2>The Generative Chain</h2>
+      <p class="view-desc">From the generative conditions to the existential risks of multi-polar dynamics: each stage generated by the one above it.</p>
+      <div class="chain" role="figure" aria-label="Material scarcity and cultural divergence generate civilisation’s super-structural separation into a multi-agent world-system, which creates competition and conflict over matter and over minds, across kinetic, memetic and economic domains; with increasingly powerful AI these pose existential risks">
+        <p class="c-label d-label">Generative conditions</p>
+        <div class="c-boxes c-root" style="--n: 2">
+          <div class="c-box">Material scarcity</div>
+          <div class="c-box">Cultural divergence</div>
+        </div>
+        <div class="c-arrow"><span>generate</span></div>
+
+        <p class="c-label d-label">Structural division</p>
+        <div class="c-boxes">
+          <div class="c-box">Super-structural separation<small>civilisation divided into rival units: a multi-agent world-system</small></div>
+        </div>
+        <div class="c-arrow"><span>which creates</span></div>
+
+        <p class="c-label d-label">Competition &amp; conflict</p>
+        <div class="c-boxes" style="--n: 2">
+          <div class="c-box">Over matter</div>
+          <div class="c-box">Over minds</div>
+        </div>
+        <div class="c-arrow"><span>across</span></div>
+
+        <p class="c-label d-label">Multi-polar dynamics</p>
+        <div class="c-boxes" style="--n: 3">
+          <div class="c-box">Kinetic</div>
+          <div class="c-box">Memetic</div>
+          <div class="c-box">Economic</div>
+        </div>
+        <p class="c-note">inter-group and intra-group rivalry: between separate societies and within a single society</p>
+        <div class="c-arrow c-ai"><span>with increasingly powerful AI</span></div>
+
+        <p class="c-label d-label">Existential risks</p>
+        <div class="c-boxes c-risk wrap3" style="--n: 3">
+          <div class="c-box">Extreme power concentration</div>
+          <div class="c-box">Desired dystopia</div>
+          <div class="c-box">Gradual disempowerment<small>leading to a permanent underclass or exterminism</small></div>
+        </div>
+
+        <div class="c-break" aria-hidden="true"></div>
+
+        <p class="c-label d-label">The exit</p>
+        <div class="c-boxes c-exit" style="--n: 2">
+          <div class="c-box">Post-scarcity</div>
+          <div class="c-box">Cultural convergence</div>
+        </div>
+        <p class="c-note">Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.</p>
+      </div>
+    </section>
+
+    <section class="d-view" id="levels" role="tabpanel" aria-labelledby="tab-levels" hidden>
+      <h2>Levels of Diagnosis</h2>
+      <p class="view-desc">Beneath the risks are generator functions; beneath the generator functions, generative conditions.</p>
+      <div class="levels" role="figure" aria-label="Existential and catastrophic risks are symptoms of generator functions, rivalrous games multiplied by exponential technology, which are themselves generated by the generative conditions of material scarcity and cultural divergence">
+        <div class="l-tier">
+          <p class="d-label">Symptoms</p>
+          <p class="l-text">All (human induced) existential and catastrophic risks</p>
+        </div>
+        <p class="l-link">are symptoms of</p>
+        <div class="l-tier">
+          <p class="d-label">Generator functions<span>Schmachtenberger (2017)</span></p>
+          <p class="l-text">Rivalrous (win-lose) games &times; exponential technology</p>
+        </div>
+        <p class="l-link">what is generating rivalrous dynamics?</p>
+        <div class="l-tier">
+          <p class="d-label">Generative conditions<span>Fundamental conflict theory</span></p>
+          <p class="l-text">Material scarcity &amp; cultural divergence</p>
+        </div>
+      </div>
+      <p class="d-source">Daniel Schmachtenberger, <a href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener"><em>Solving the Generator Functions of Existential Risk</em></a> (Civilisation Emerging, 2017)</p>
+    </section>
+
+    <section class="d-view" id="domains" role="tabpanel" aria-labelledby="tab-domains" hidden>
+      <h2>The Three Domains</h2>
+      <p class="view-desc">The domains of civilisation’s state of war, the victory condition that increasingly powerful AI enables in each, and the existential risk it poses.</p>
+      <table class="typology">
+        <colgroup><col class="t-head"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col">Domain</th><th scope="col">Victory condition</th><th scope="col">Existential risk</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kinetic</th><td>Decisive military advantage</td><td>Extreme power concentration</td></tr>
+          <tr><th scope="row">Memetic</th><td>Psycho-social engineering</td><td>Desired dystopia</td></tr>
+          <tr><th scope="row">Economic<small>class warfare</small></th><td>Total industry automation</td><td>Gradual disempowerment, leading to a permanent underclass or exterminism</td></tr>
+        </tbody>
+        <caption>In each domain, rivalry is both inter-group, between separate societies, and intra-group, within a single society.</caption>
+      </table>
+    </section>
+
+    <section class="d-view" id="responses" role="tabpanel" aria-labelledby="tab-responses" hidden>
+      <h2>Two Responses</h2>
+      <p class="view-desc">The orthodox response to multi-polar dynamics, and the response of fundamental conflict theory.</p>
+      <table class="typology">
+        <colgroup><col class="t-head"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">The orthodox response</th><th scope="col" class="t-fct">Fundamental conflict theory</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Addresses</th><td>Multi-polar dynamics</td><td class="t-fct">Their underlying generative conditions</td></tr>
+          <tr><th scope="row">Aims</th><td>To stabilise them and arrive at new post-AGI civilisational equilibria</td><td class="t-fct">To exit the conditions of material scarcity and cultural divergence</td></tr>
+          <tr><th scope="row">By</th><td>Mechanism design, mitigating the worst of their externalities</td><td class="t-fct">Increasingly powerful AI, integrated with new forms of political economy and educational institutions</td></tr>
+          <tr><th scope="row">Leaving</th><td>Multi-polar dynamics, which may continue</td><td class="t-fct">Post-scarcity and cultural convergence</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+    <div class="footer-head">
+    <p class="footer-subtitle" title="John F. Kennedy, address to the UN General Assembly (1961)"><em><span class="hang">“</span>Mankind must put an end to war &ndash; or war will put an end to mankind”</em></p>
+    <p class="footer-title"><a class="heading-link" href="../">fundamentalconflict.theory</a></p>
+    <p class="footer-author">A project by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a> on macrohistory &amp; civilisational mechanics</p>
+    </div>
+    <nav class="footer-sitemap" aria-label="Sitemap">
+      <p class="sitemap-heading"><a href="../list/">All Pages</a></p>
+      <ol>
+        <li><a href="../">Article</a></li>
+        <li><a href="../diagram/">Diagrams</a></li>
+        <li><a href="../pdf/">PDF</a></li>
+        <li><a class="footer-contact" href="mailto:maxjosephholly@outlook.com" data-email="maxjosephholly@outlook.com">Contact</a></li>
+      </ol>
+    </nav>
+    </div>
+  </footer>
+
+  <script>
+    // the tabs: one view at a time, kept in the address (#levels, …)
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
+      function show(id, push) {
+        var tab = document.getElementById('tab-' + id) || tabs[0];
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (push) history.replaceState(null, '', tab === tabs[0] ? location.pathname + location.search : '#' + tab.getAttribute('aria-controls'));
+        return tab;
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('aria-controls'), true); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var next = tabs[(i + d + tabs.length) % tabs.length];
+          show(next.getAttribute('aria-controls'), true).focus();
+        });
+      });
+      function fromHash() { show(location.hash.slice(1), false); }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
+
+  <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
+
+  <script src="../assets/site.js?v=12bdf40a" data-base="../"></script>
+  <script src="../assets/tools.js?v=ae077f1c"></script>
+</body>
+</html>
