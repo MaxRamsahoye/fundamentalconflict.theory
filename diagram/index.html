@@ -129,21 +129,22 @@
        the page's name; on the right, the diagram chosen, its name the
        page's title */
     .dt-layout {
-      /* the menu as far from the window's left edge as from the diagram,
-         under the back arrow, at every width */
-      --dt-gap: 40px;
+      --dt-w: min(1360px, 100vw - 80px);
       display: grid;
       grid-template-columns: 200px minmax(0, 1fr);
-      column-gap: var(--dt-gap);
-      --dt-w: calc(100vw - 2 * var(--dt-gap));
+      column-gap: 64px;
       width: var(--dt-w);
       margin-left: calc((100% - var(--dt-w)) / 2);
     }
+    /* the menu centred in the space left of the diagram: as far from the
+       window's left edge as from the diagram, whose size it leaves alone */
     .dt-side {
       position: sticky;
       top: 120px;
       align-self: start;
       padding-top: 8px;
+      width: 200px;
+      margin-left: calc((64px - (100vw - var(--dt-w)) / 2) / 2);
     }
     .dt-side-title {
       margin: 0 0 10px;
@@ -213,10 +214,13 @@
     /* narrower: the menu above, its pills in a row */
     @media (max-width: 1000px) {
       .dt-layout {
+        --dt-w: calc(100vw - 48px);
         display: block;
       }
       .dt-side {
         position: static;
+        width: auto;
+        margin-left: 0;
         margin-bottom: 56px;
       }
       .view-tabs {
