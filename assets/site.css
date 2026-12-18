@@ -789,6 +789,56 @@ body.footer-in-view .progress-pill {
   }
 }
 
+/* the progress bar down the right-hand edge (built by site.js), in the
+   accent; wider to the touch than it looks */
+.pv-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  z-index: 9000;
+  cursor: pointer;
+  touch-action: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.pv-progress.pv-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+
+.pv-progress::before,
+.pv-progress-fill {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  transition: width 0.15s ease;
+}
+
+.pv-progress::before {
+  background: color-mix(in srgb, var(--link-blue) 14%, transparent);
+}
+
+.pv-progress-fill {
+  background: var(--link-blue);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.pv-progress:hover::before,
+.pv-progress:hover .pv-progress-fill,
+.pv-progress.pv-dragging::before,
+.pv-progress.pv-dragging .pv-progress-fill {
+  width: 10px;
+}
+
 html.hide-scrollbar {
   scrollbar-width: none;
 }

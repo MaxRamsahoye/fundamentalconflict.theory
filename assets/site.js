@@ -385,6 +385,55 @@
 
   if (upBtn) upBtn.addEventListener('click', scrollToTop);
 
+  // the up arrow on a page with no other progress indicator: shown once the
+  // first screen has scrolled away
+  if (upBtn && !indicator) {
+    var showUp = function () { upBtn.classList.toggle('visible', window.scrollY > 600); };
+    window.addEventListener('scroll', showUp, { passive: true });
+    showUp();
+  }
+
+  /* ---------- the progress bar down the right-hand edge ---------- */
+
+  // As on the article and the PDF: a bar in the accent in place of the
+  // browser's scrollbar (which the page hides), from the top of the page to
+  // the footer; it can be clicked or dragged to move through the page. Pages
+  // that draw their own bar keep it.
+  if (!document.querySelector('.pv-progress')) {
+    var pvBar = document.createElement('div');
+    pvBar.className = 'pv-progress';
+    pvBar.setAttribute('aria-hidden', 'true');
+    pvBar.innerHTML = '<div class="pv-progress-fill"></div>';
+    document.body.appendChild(pvBar);
+    document.documentElement.classList.add('hide-scrollbar');
+    var pvFill = pvBar.firstElementChild, pvDragging = false;
+    var pvRange = function () {
+      var foot = document.querySelector('.site-footer');
+      var bottom = foot && foot.getClientRects().length ? foot.getBoundingClientRect().top + window.scrollY : document.documentElement.scrollHeight;
+      return { bottom: bottom, span: bottom - window.innerHeight };
+    };
+    var pvUpdate = function () {
+      var r = pvRange(), y = window.scrollY, vh = window.innerHeight;
+      pvFill.style.transform = 'scaleY(' + (r.span > 0 ? Math.min(1, Math.max(0, y / r.span)) : 1) + ')';
+      // cut off where the footer comes into view
+      var cutBottom = Math.min(vh, Math.max(0, y + vh - r.bottom));
+      pvBar.style.clipPath = 'inset(0 0 ' + cutBottom + 'px 0)';
+      // only on a page long enough to scroll
+      pvBar.classList.toggle('pv-shown', pvDragging || (r.span > 4 && cutBottom < vh - 4));
+    };
+    var pvSeek = function (cy) {
+      var b = pvBar.getBoundingClientRect(), r = pvRange();
+      window.scrollTo({ top: Math.min(1, Math.max(0, (cy - b.top) / b.height)) * Math.max(0, r.span), behavior: 'instant' });
+    };
+    pvBar.addEventListener('pointerdown', function (e) { pvDragging = true; pvBar.setPointerCapture(e.pointerId); pvBar.classList.add('pv-dragging'); pvSeek(e.clientY); });
+    pvBar.addEventListener('pointermove', function (e) { if (pvDragging) pvSeek(e.clientY); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { pvBar.addEventListener(t, function () { pvDragging = false; pvBar.classList.remove('pv-dragging'); pvUpdate(); }); });
+    window.addEventListener('scroll', pvUpdate, { passive: true });
+    window.addEventListener('resize', pvUpdate);
+    if (window.ResizeObserver) new ResizeObserver(pvUpdate).observe(document.body);
+    pvUpdate();
+  }
+
   var footer = document.querySelector('.site-footer');
   if (footer) {
     var checkFooter = function () {
