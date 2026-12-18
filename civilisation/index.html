@@ -142,42 +142,56 @@
       margin-left: auto;
       margin-right: auto;
     }
-    /* the three typologies: one at a time, chosen from the tabs */
-    .view-tabs {
+    /* the three typologies: one at a time, chosen from a pill switch,
+       its left edge on the text's */
+    .xc .view-tabs {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px 28px;
-      margin-top: 40px;
-      margin-bottom: 0;
+      width: fit-content;
+      max-width: none;
+      margin: 44px 0 0 max(0px, (100% - (760px - 48px)) / 2);
+      padding: 4px;
+      border: 1.5px solid var(--d-line);
+      border-radius: 999px;
       font-family: var(--mono-caps);
       font-size: 13px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
     .view-tabs button {
-      padding: 0 0 4px;
+      min-width: 64px;
+      padding: 8px 18px;
       border: 0;
-      border-bottom: 1.5px solid transparent;
+      border-radius: 999px;
       background: none;
       color: var(--muted);
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .view-tabs button:hover {
       color: var(--canvas-ink);
     }
+    .view-tabs button:focus-visible {
+      outline: 2px solid var(--d-accent);
+      outline-offset: 2px;
+    }
+    /* the side chosen: navy, or on the dark theme the gold */
     .view-tabs button[aria-selected="true"] {
-      color: var(--canvas-ink);
-      border-bottom-color: var(--d-accent);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    html[data-theme="dark"] .view-tabs button[aria-selected="true"] {
+      background: var(--d-accent);
+      color: #111;
     }
     .xc-view[hidden] {
       display: none;
     }
     .xc .xc-view > h3:first-child {
-      margin-top: 56px;
+      margin-top: 64px;
     }
     /* ---------- 5X, 5C and 5E: three typologies, each with its prose ---------- */
     .xc-text {
@@ -194,21 +208,17 @@
       font-size: 20px;
       line-height: 1.5;
     }
-    .xc h3 {
-      margin: 64px 0 16px;
+    /* the headings in the title's type, whatever the page's own headings */
+    html .xc h3 {
+      margin: 64px 0 18px;
       font-family: var(--sans);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    html.serif-headings .xc h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      letter-spacing: 0;
-      font-size: 26px;
-    }
-        .xc-scroll {
-      margin: 32px 0 40px;
+    .xc-scroll {
+      margin: 64px 0 56px;
       overflow-x: auto;
     }
     .typology.dense {
@@ -217,6 +227,14 @@
     .typology.dense th,
     .typology.dense td {
       font-size: 18px;
+    }
+    /* the column headings in title case, smaller */
+    html .typology.dense thead th {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
     }
     .typology.dense tbody th {
       font-size: 17px;
@@ -301,7 +319,7 @@
     /* the panel below each diagram */
     .d-panel {
       max-width: 760px;
-      margin: 8px 0 48px;
+      margin: 0 0 72px;
       padding: 22px 24px 24px;
       /* in the style of a part in view: the accent wash, the accent rule */
       background: color-mix(in srgb, var(--d-accent) 16%, transparent);
@@ -565,7 +583,7 @@
         <table class="typology dense">
           <colgroup><col class="t-head"><col><col><col><col></colgroup>
           <thead>
-            <tr><th scope="col" data-part="intro">X</th><th scope="col" data-part="col">In the game</th><th scope="col" data-part="col">Over matter</th><th scope="col" data-part="col">Over mind</th><th scope="col" data-part="col">What it does</th></tr>
+            <tr><th scope="col" data-part="intro">X</th><th scope="col" data-part="col">In the Game</th><th scope="col" data-part="col">Over Matter</th><th scope="col" data-part="col">Over Mind</th><th scope="col" data-part="col">What It Does</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row" data-part="explore">eXplore</th><td data-part="explore" data-cell>Lifting the fog of war to find land, resources and rivals</td><td data-part="explore" data-cell>Voyages of discovery, prospecting, mapping</td><td data-part="explore" data-cell>Surveying audiences and belief systems for openings</td><td data-part="explore" data-cell>Surveys the unknown for what can be used; to explore is to see the world as what it could become for you</td></tr>
@@ -597,7 +615,7 @@
         <table class="typology dense">
           <colgroup><col class="t-head"><col><col><col></colgroup>
           <thead>
-            <tr><th scope="col" data-part="intro">C</th><th scope="col" data-part="col">Over matter</th><th scope="col" data-part="col">Over mind</th><th scope="col" data-part="col">What it does</th></tr>
+            <tr><th scope="col" data-part="intro">C</th><th scope="col" data-part="col">Over Matter</th><th scope="col" data-part="col">Over Mind</th><th scope="col" data-part="col">What It Does</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row" data-part="competition">Competition</th><td data-part="competition" data-cell>The race for resources, markets, territory and technology</td><td data-part="competition" data-cell>The race for attention, belief, loyalty and influence</td><td data-part="competition" data-cell>The base state: not yet hostile, already zero-sum</td></tr>
@@ -628,7 +646,7 @@
         <table class="typology dense">
           <colgroup><col class="t-head"><col><col><col></colgroup>
           <thead>
-            <tr><th scope="col" data-part="intro">E</th><th scope="col" data-part="col">The mind is</th><th scope="col" data-part="col">For a civilisation</th><th scope="col" data-part="col">What it does</th></tr>
+            <tr><th scope="col" data-part="intro">E</th><th scope="col" data-part="col">The Mind Is</th><th scope="col" data-part="col">For a Civilisation</th><th scope="col" data-part="col">What It Does</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row" data-part="embodied">Embodied</th><td data-part="embodied" data-cell>Shaped by the body: its needs, senses, movement and vulnerability</td><td data-part="embodied" data-cell>Scarcity and threat are felt as hunger, fear and exhaustion</td><td data-part="embodied" data-cell>Roots the condition in the body&rsquo;s needs, beneath any ideology</td></tr>
