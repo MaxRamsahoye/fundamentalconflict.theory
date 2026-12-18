@@ -579,8 +579,8 @@
       }
     }
 
-    /* the worlds' colours: the site's (by depth) or, with the button
-       pressed, by risk (red, amber, green) */
+    /* the worlds' colours: a switch between colour (by risk: red, amber,
+       green) and the site's (by depth) */
     .w-colours {
       display: flex;
       margin: -16px 0 40px;
@@ -588,44 +588,55 @@
     .w-colours button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 14px;
-      border: 1.5px solid var(--d-line);
-      border-radius: 2px;
+      gap: 12px;
+      padding: 4px 0;
+      border: 0;
       background: none;
       color: var(--muted);
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    /* three dots: the risk scale the button turns on */
-    .w-colours button i {
-      display: inline-flex;
-      gap: 4px;
-    }
-    .w-colours button i::before,
-    .w-colours button i::after,
-    .w-colours button i b {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--risk-high);
-    }
-    .w-colours button i b { background: var(--risk-mid); }
-    .w-colours button i::after { background: var(--risk-low); }
-    .w-colours button:hover,
     .w-colours button:focus-visible {
-      color: var(--canvas-ink);
-      border-color: var(--canvas-ink);
-      outline: none;
+      outline: 2px solid var(--d-accent);
+      outline-offset: 4px;
     }
-    .w-colours button[aria-pressed="true"] {
+    /* the side chosen is in ink, the other muted */
+    .w-colours button[aria-checked="false"] .w-sw-colour,
+    .w-colours button[aria-checked="true"] .w-sw-site {
       color: var(--canvas-ink);
-      border-color: var(--d-accent);
-      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+    }
+    .w-sw-track {
+      position: relative;
+      flex: none;
+      width: 38px;
+      height: 20px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--risk-high), var(--risk-mid), var(--risk-low));
+      transition: background 0.25s ease;
+    }
+    .w-sw-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .w-colours button[aria-checked="true"] .w-sw-track {
+      background: var(--d-deep);
+      box-shadow: inset 0 0 0 1px var(--d-line);
+    }
+    .w-colours button[aria-checked="true"] .w-sw-knob {
+      transform: translateX(18px);
+      background: #f2c14e;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .w-sw-track, .w-sw-knob { transition: none; }
     }
     :root {
       --risk-high: #b23a26;
@@ -1066,7 +1077,7 @@
       <h2>Four Possible World-Conditions</h2>
       <p class="view-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
       <div class="w-colours d-label">
-        <button type="button" aria-pressed="false"><i aria-hidden="true"><b></b></i>Colour by risk</button>
+        <button type="button" role="switch" aria-checked="false" aria-label="Site colours"><span class="w-sw-colour">Colour</span><span class="w-sw-track" aria-hidden="true"><span class="w-sw-knob"></span></span><span class="w-sw-site">Site</span></button>
       </div>
       <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; C, Malthusian Monoculture, reduced risk; D, Paretotopian Pluralism, reduced risk; B, Paretotopian Convergence of Civilisations, lowest risk">
         <span aria-hidden="true"></span>
@@ -1285,11 +1296,11 @@
 
     // the worlds' colours: the site's or by risk, remembered
     (function () {
-      // one button: pressed, the worlds are coloured by risk
+      // one switch: off, the worlds are coloured by risk; on, the site's
       var btn = document.querySelector('.w-colours button');
       var parts = document.querySelectorAll('.worlds, .w-text, #worlds .d-panel');
       function set(mode) {
-        btn.setAttribute('aria-pressed', mode === 'risk' ? 'true' : 'false');
+        btn.setAttribute('aria-checked', mode === 'site' ? 'true' : 'false');
         [].forEach.call(parts, function (el) { el.classList.toggle('risk', mode === 'risk'); });
       }
       // by risk unless the reader has chosen the site's colours
@@ -1297,7 +1308,7 @@
       try { saved = localStorage.getItem('fct.worldsColour') === 'site' ? 'site' : 'risk'; } catch (e) {}
       set(saved);
       btn.addEventListener('click', function () {
-        var mode = btn.getAttribute('aria-pressed') === 'true' ? 'site' : 'risk';
+        var mode = btn.getAttribute('aria-checked') === 'true' ? 'risk' : 'site';
         set(mode);
         try { localStorage.setItem('fct.worldsColour', mode); } catch (e) {}
       });
