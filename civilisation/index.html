@@ -282,6 +282,13 @@
     .typology :is(th, td)[data-part].is-rel {
       background: color-mix(in srgb, var(--d-accent) 7%, transparent);
     }
+    /* on the light theme, a part without a fill of its own turns navy when
+       in view, as its panel does (the dark theme keeps the gold wash) */
+    html:not([data-theme="dark"]) .typology :is(th, td)[data-part].is-on {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
     /* the cells set in a little, so that their highlight has room */
     .xc .typology th,
     .xc .typology td {
