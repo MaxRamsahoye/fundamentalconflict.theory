@@ -1232,7 +1232,8 @@
             seen[k] = 1;
             return parts.some(function (o) { return o.dataset.part === k; });
           });
-          if (links.length) h += '<div class="p-related"><span class="d-label">Connected</span>' + links.map(function (k) { return '<button type="button" data-go="' + k + '">' + C[k].t + '</button>'; }).join('') + '</div>';
+          // (the Worlds' panel goes without its connected parts)
+          if (links.length && !root.classList.contains('worlds')) h += '<div class="p-related"><span class="d-label">Connected</span>' + links.map(function (k) { return '<button type="button" data-go="' + k + '">' + C[k].t + '</button>'; }).join('') + '</div>';
           return h;
         }
         function update() {
