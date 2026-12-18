@@ -185,6 +185,148 @@
       .typology.dense col.t-head { width: 18%; }
     }
 
+    /* small capitals labels */
+    .d-label {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* the panel's heading and text, whatever the page's own headings */
+    html .xc .d-panel .p-title {
+      margin: 0 0 14px;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .d-panel ul {
+      margin: -4px 0 14px;
+      padding: 0 0 0 1.2em;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      html .xc .d-panel .p-title { font-size: 22px; }
+      .d-panel ul { font-size: 17px; }
+    }
+
+    /* ---------- every part of the tables can be hovered and selected;
+       its material shows in the panel below ---------- */
+    [data-part] {
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-part]:focus {
+      outline: none;
+    }
+    .is-dim [data-part]:not(.is-on):not(.is-rel) {
+      opacity: 0.32;
+    }
+    .typology :is(th, td)[data-part].is-on {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    .typology :is(th, td)[data-part].is-rel {
+      background: color-mix(in srgb, var(--d-accent) 7%, transparent);
+    }
+    /* the cells set in a little, so that their highlight has room */
+    .xc .typology th,
+    .xc .typology td {
+      padding-left: 10px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-part] { transition: none; }
+    }
+
+    /* the panel below each diagram */
+    .d-panel {
+      max-width: 760px;
+      margin: 8px 0 48px;
+      padding: 22px 0 0;
+      border-top: 1.5px solid var(--d-accent);
+    }
+    .d-panel .p-hint {
+      margin: 0;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .d-panel .p-kind {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .d-panel .p-title {
+      margin: 0 0 14px;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .d-panel .p-cell {
+      margin: 0 0 16px;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .d-panel .p-cell .d-label {
+      margin-right: 10px;
+    }
+    .d-panel p {
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    .d-panel .p-quote {
+      margin: 0 0 16px;
+      padding: 0 0 0 20px;
+      border-left: 1.5px solid var(--d-line);
+    }
+    .d-panel .p-quote p {
+      margin: 0;
+      font-style: italic;
+    }
+    .d-panel .p-source,
+    .d-panel .p-links {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .d-panel .p-source a,
+    .d-panel .p-links a {
+      color: inherit;
+    }
+    .d-panel .p-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+      margin: 20px 0 0;
+    }
+    .d-panel .p-related button {
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid var(--d-accent);
+      background: none;
+      color: var(--canvas-ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .d-panel .p-related button:hover {
+      color: var(--d-accent);
+    }
+    @media (max-width: 760px) {
+      .d-panel .p-title { font-size: 22px; }
+      .d-panel p { font-size: 17px; }
+    }
+
     /* ---------- the typologies: tables ---------- */
     .typology {
       width: 100%;
@@ -282,7 +424,7 @@
       </div>
 
       <h3>4X Civilisation</h3>
-      <div class="xc-text">
+      <div class="xc-text" data-about="4x">
         <p><strong>4X Civilisation</strong> is a civilisation organised around the four imperatives of the strategy-game genre that games writer Alan Emrich named in 1993: explore, expand, exploit, exterminate. In games like <em>Civilization</em>, the rules permit no other strategy. A player who stops exploring is out-expanded, one who stops expanding is out-produced, and one who stops producing is eliminated.</p>
         <p>Each X operates over matter and mind alike: territory and resources, but also attention, belief and culture.</p>
       </div>
@@ -290,25 +432,26 @@
         <table class="typology dense">
           <colgroup><col class="t-head"><col><col><col><col></colgroup>
           <thead>
-            <tr><th scope="col">X</th><th scope="col">In the game</th><th scope="col">Over matter</th><th scope="col">Over mind</th><th scope="col">What it does</th></tr>
+            <tr><th scope="col" data-part="intro">X</th><th scope="col" data-part="col">In the game</th><th scope="col" data-part="col">Over matter</th><th scope="col" data-part="col">Over mind</th><th scope="col" data-part="col">What it does</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">eXplore</th><td>Lifting the fog of war to find land, resources and rivals</td><td>Voyages of discovery, prospecting, mapping</td><td>Surveying audiences and belief systems for openings</td><td>Surveys the unknown for what can be used; to explore is to see the world as what it could become for you</td></tr>
-            <tr><th scope="row">eXpand</th><td>Founding cities and pushing borders outward</td><td>Settling, annexing, building infrastructure</td><td>Spreading a faith, language or ideology into new populations</td><td>Turns potential into held territory; growth becomes something you must keep doing just to stay where you are</td></tr>
-            <tr><th scope="row">eXploit</th><td>Working tiles, harvesting resources, maximising yields</td><td>Mining, farming, taxing, putting people to labour</td><td>Harvesting attention, loyalty and belief</td><td>Turns territory into power, which funds the next round of exploring and expanding</td></tr>
-            <tr><th scope="row">eXterminate</th><td>Destroying competing civilisations, winning by conquest</td><td>War, displacement, genocide</td><td>Erasing languages, faiths and cultures</td><td>The 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense</td></tr>
+            <tr><th scope="row" data-part="explore">eXplore</th><td data-part="explore" data-cell>Lifting the fog of war to find land, resources and rivals</td><td data-part="explore" data-cell>Voyages of discovery, prospecting, mapping</td><td data-part="explore" data-cell>Surveying audiences and belief systems for openings</td><td data-part="explore" data-cell>Surveys the unknown for what can be used; to explore is to see the world as what it could become for you</td></tr>
+            <tr><th scope="row" data-part="expand">eXpand</th><td data-part="expand" data-cell>Founding cities and pushing borders outward</td><td data-part="expand" data-cell>Settling, annexing, building infrastructure</td><td data-part="expand" data-cell>Spreading a faith, language or ideology into new populations</td><td data-part="expand" data-cell>Turns potential into held territory; growth becomes something you must keep doing just to stay where you are</td></tr>
+            <tr><th scope="row" data-part="exploit">eXploit</th><td data-part="exploit" data-cell>Working tiles, harvesting resources, maximising yields</td><td data-part="exploit" data-cell>Mining, farming, taxing, putting people to labour</td><td data-part="exploit" data-cell>Harvesting attention, loyalty and belief</td><td data-part="exploit" data-cell>Turns territory into power, which funds the next round of exploring and expanding</td></tr>
+            <tr><th scope="row" data-part="exterminate">eXterminate</th><td data-part="exterminate" data-cell>Destroying competing civilisations, winning by conquest</td><td data-part="exterminate" data-cell>War, displacement, genocide</td><td data-part="exterminate" data-cell>Erasing languages, faiths and cultures</td><td data-part="exterminate" data-cell>The 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="d-panel" aria-live="polite"></div>
       <div class="xc-text">
-        <p><strong>eXplore:</strong> survey the unknown for what can be used. In the game, this means lifting the fog of war to find land, resources and rivals. In history, it means voyages of discovery, prospecting and mapping, and also surveying audiences and belief systems for openings. Exploration is never neutral: to explore is to see the world as what it could become for you.</p>
-        <p><strong>eXpand:</strong> occupy what exploration has found. In the game, you found cities and push out borders. In history, you settle, annex and build infrastructure, or spread a faith, a language or an ideology into new populations. Expansion turns potential into held territory, and growth becomes something you must keep doing just to stay where you are.</p>
-        <p><strong>eXploit:</strong> extract value from what you hold. In the game, you work the tiles, harvest the resources and maximise yields. In history, you mine, farm, tax and put people to labour, and harvest attention, loyalty and belief. Exploitation turns territory into power, and that power funds the next round of exploring and expanding.</p>
-        <p><strong>eXterminate:</strong> eliminate the rivals who block the other three. In the game, you destroy competing civilisations and win by conquest. In history, this means war, displacement and genocide, and also the erasure of languages, faiths and cultures. Extermination is the 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense.</p>
+        <p data-about="explore"><strong>eXplore:</strong> survey the unknown for what can be used. In the game, this means lifting the fog of war to find land, resources and rivals. In history, it means voyages of discovery, prospecting and mapping, and also surveying audiences and belief systems for openings. Exploration is never neutral: to explore is to see the world as what it could become for you.</p>
+        <p data-about="expand"><strong>eXpand:</strong> occupy what exploration has found. In the game, you found cities and push out borders. In history, you settle, annex and build infrastructure, or spread a faith, a language or an ideology into new populations. Expansion turns potential into held territory, and growth becomes something you must keep doing just to stay where you are.</p>
+        <p data-about="exploit"><strong>eXploit:</strong> extract value from what you hold. In the game, you work the tiles, harvest the resources and maximise yields. In history, you mine, farm, tax and put people to labour, and harvest attention, loyalty and belief. Exploitation turns territory into power, and that power funds the next round of exploring and expanding.</p>
+        <p data-about="exterminate"><strong>eXterminate:</strong> eliminate the rivals who block the other three. In the game, you destroy competing civilisations and win by conquest. In history, this means war, displacement and genocide, and also the erasure of languages, faiths and cultures. Extermination is the 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense.</p>
       </div>
 
       <h3>4C Civilisation</h3>
-      <div class="xc-text">
+      <div class="xc-text" data-about="4c">
         <p><strong>4C Civilisation</strong> is the same condition seen through four dynamics: competition, conflict, control and conversion. Its four Cs form a cycle, because conversion enlarges the victor&rsquo;s base and raises the stakes of the next round of competition.</p>
         <p>Each C operates over both matter and mind.</p>
       </div>
@@ -316,44 +459,129 @@
         <table class="typology dense">
           <colgroup><col class="t-head"><col><col><col></colgroup>
           <thead>
-            <tr><th scope="col">C</th><th scope="col">Over matter</th><th scope="col">Over mind</th><th scope="col">What it does</th></tr>
+            <tr><th scope="col" data-part="intro">C</th><th scope="col" data-part="col">Over matter</th><th scope="col" data-part="col">Over mind</th><th scope="col" data-part="col">What it does</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Competition</th><td>The race for resources, markets, territory and technology</td><td>The race for attention, belief, loyalty and influence</td><td>The base state: not yet hostile, already zero-sum</td></tr>
-            <tr><th scope="row">Conflict</th><td>Resource wars, trade wars, sanctions, sabotage</td><td>Culture wars, holy wars, ideological and information warfare</td><td>Starts when outperforming a rival stops working</td></tr>
-            <tr><th scope="row">Control</th><td>Monopoly, enclosure, chokepoints, ownership of the means of production</td><td>Censorship, propaganda, ownership of the channels of meaning</td><td>Turns one victory into a lasting position</td></tr>
-            <tr><th scope="row">Conversion</th><td>Commons into property, nature into capital, people into labour</td><td>Proselytism, assimilation, ideological recruitment</td><td>Makes control last; the converted maintain the system themselves</td></tr>
+            <tr><th scope="row" data-part="competition">Competition</th><td data-part="competition" data-cell>The race for resources, markets, territory and technology</td><td data-part="competition" data-cell>The race for attention, belief, loyalty and influence</td><td data-part="competition" data-cell>The base state: not yet hostile, already zero-sum</td></tr>
+            <tr><th scope="row" data-part="conflict">Conflict</th><td data-part="conflict" data-cell>Resource wars, trade wars, sanctions, sabotage</td><td data-part="conflict" data-cell>Culture wars, holy wars, ideological and information warfare</td><td data-part="conflict" data-cell>Starts when outperforming a rival stops working</td></tr>
+            <tr><th scope="row" data-part="control">Control</th><td data-part="control" data-cell>Monopoly, enclosure, chokepoints, ownership of the means of production</td><td data-part="control" data-cell>Censorship, propaganda, ownership of the channels of meaning</td><td data-part="control" data-cell>Turns one victory into a lasting position</td></tr>
+            <tr><th scope="row" data-part="conversion">Conversion</th><td data-part="conversion" data-cell>Commons into property, nature into capital, people into labour</td><td data-part="conversion" data-cell>Proselytism, assimilation, ideological recruitment</td><td data-part="conversion" data-cell>Makes control last; the converted maintain the system themselves</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="d-panel" aria-live="polite"></div>
       <div class="xc-text">
+        <div data-about="competition">
         <p><strong>Competition:</strong> rivalry over the same matter or the same minds.</p>
         <ul>
           <li><em>Over matter:</em> the race for resources, markets, territory and technology.</li>
           <li><em>Over mind:</em> the race for attention, belief, loyalty and influence.</li>
         </ul>
         <p>This is the base state the generative conditions produce. It isn&rsquo;t yet hostile, but it is already zero-sum: what one gains, another can&rsquo;t have.</p>
+        </div>
+        <div data-about="conflict">
         <p><strong>Conflict:</strong> competition escalated into direct opposition.</p>
         <ul>
           <li><em>Over matter:</em> resource wars, trade wars, sanctions, sabotage.</li>
           <li><em>Over mind:</em> culture wars, holy wars, ideological and information warfare.</li>
         </ul>
         <p>Conflict starts when outperforming a rival stops working and defeating them looks cheaper.</p>
+        </div>
+        <div data-about="control">
         <p><strong>Control:</strong> capturing the points where value and meaning are decided.</p>
         <ul>
           <li><em>Over matter:</em> monopoly, enclosure, chokepoints, ownership of the means of production.</li>
           <li><em>Over mind:</em> censorship, propaganda, ownership of the channels of meaning.</li>
         </ul>
         <p>Control is what conflict wins. It turns one victory into a lasting position.</p>
+        </div>
+        <div data-about="conversion">
         <p><strong>Conversion:</strong> remaking the other in your own image.</p>
         <ul>
           <li><em>Over matter:</em> commons into property, nature into capital, people into labour. This is C&eacute;saire&rsquo;s <em>thingification</em>.</li>
           <li><em>Over mind:</em> proselytism, assimilation, ideological recruitment.</li>
         </ul>
         <p>Conversion makes control last, because the converted maintain the system themselves. It is also extermination&rsquo;s memetic form: the other survives, but no longer <em>as other</em>.</p>
+        </div>
       </div>
     </div>
   </main>
+
+  <script>
+    // every part of the two tables: hover to bring it, its row or its
+    // column forward; select it (click, tap, Enter) to read its material
+    // below, drawn from the text of the page itself
+    (function () {
+      var HINT = '<p class="p-hint">Select any part of the table to read about it here.</p>';
+      [].forEach.call(document.querySelectorAll('.d-panel'), function (panel) {
+        var root = panel.previousElementSibling.querySelector('table');
+        var which = root.tHead.rows[0].cells[0].textContent.trim();   // X or C
+        var noun = which === 'X' ? 'imperatives' : 'dynamics';
+        var parts = [].slice.call(root.querySelectorAll('[data-part]'));
+        var hover = null, sel = null;
+        parts.forEach(function (el) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', 'false'); });
+
+        function about(k) { var a = document.querySelector('[data-about="' + k + '"]'); return !a ? '' : a.tagName === 'P' ? a.outerHTML.replace(/ data-about="[^"]*"/, '') : a.innerHTML; }
+        function head(i) { return root.tHead.rows[0].cells[i].textContent.trim(); }
+        function rowName(tr) { return tr.cells[0].textContent.trim(); }
+        function related(el) {
+          var tr = el.parentNode, out = [];
+          if (tr.parentNode.tagName === 'THEAD') {
+            [].forEach.call(root.tBodies[0].rows, function (row) { out.push(row.cells[el.cellIndex]); });
+          } else {
+            [].forEach.call(tr.cells, function (c) { if (c !== el) out.push(c); });
+          }
+          return out;
+        }
+        function material(el) {
+          var key = el.dataset.part, tr = el.parentNode, h, rows = [].slice.call(root.tBodies[0].rows);
+          if (key === 'intro') {
+            h = '<p class="p-kind d-label">4' + which + ' Civilisation</p><h3 class="p-title">The four ' + noun + '</h3>' + about('4' + which.toLowerCase());
+          } else if (key === 'col') {
+            h = '<p class="p-kind d-label">4' + which + ' Civilisation · compared</p><h3 class="p-title">' + el.textContent.trim() + '</h3>' +
+              rows.map(function (row) { return '<p><strong>' + rowName(row) + ':</strong> ' + row.cells[el.cellIndex].textContent.trim() + '</p>'; }).join('');
+          } else {
+            h = '<p class="p-kind d-label">4' + which + ' Civilisation</p><h3 class="p-title">' + rowName(tr) + '</h3>';
+            if (el.hasAttribute('data-cell')) h += '<p class="p-cell"><span class="d-label">' + head(el.cellIndex) + '</span>' + el.textContent.trim() + '</p>';
+            h += about(key);
+          }
+          var others = rows.filter(function (row) { return row.cells[0] !== el && row !== tr; });
+          if (key !== 'col' && key !== 'intro' && others.length) h += '<div class="p-related"><span class="d-label">The other ' + noun + '</span>' + others.map(function (row) { return '<button type="button" data-go="' + row.cells[0].dataset.part + '">' + rowName(row) + '</button>'; }).join('') + '</div>';
+          return h;
+        }
+        function update() {
+          var on = hover || sel, rel = on ? related(on) : [];
+          root.classList.toggle('is-dim', !!on);
+          parts.forEach(function (el) {
+            el.classList.toggle('is-on', el === on);
+            el.classList.toggle('is-rel', rel.indexOf(el) > -1);
+            el.setAttribute('aria-pressed', el === sel ? 'true' : 'false');
+          });
+          // (the selection alone: were the panel to follow the pointer, its
+          // changing height could move the table under it)
+          var html = sel ? material(sel) : HINT;
+          if (panel.innerHTML !== html) panel.innerHTML = html;
+        }
+        function select(el) { sel = sel === el ? null : el; update(); }
+        parts.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { hover = el; update(); });
+          el.addEventListener('mouseleave', function () { if (hover === el) { hover = null; update(); } });
+          el.addEventListener('click', function () { select(el); });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el); }
+            else if (e.key === 'Escape') { sel = null; update(); }
+          });
+        });
+        panel.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-go]');
+          if (!b) return;
+          var to = root.querySelector('tbody th[data-part="' + b.dataset.go + '"]');
+          if (to) { sel = to; hover = null; update(); to.focus({ preventScroll: true }); }
+        });
+        update();
+      });
+    })();
+  </script>
 
   <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
 
