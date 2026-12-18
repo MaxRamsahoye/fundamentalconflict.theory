@@ -407,6 +407,154 @@
       }
     }
 
+    /* ---------- the worlds: two conditions crossed, four world-conditions ---------- */
+    .worlds {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(300px, auto) minmax(300px, auto);
+    }
+    .w-col,
+    .w-row {
+      margin: 0;
+      color: var(--canvas-ink);
+    }
+    .w-col {
+      padding: 0 0 16px 32px;
+    }
+    .w-row {
+      align-self: center;
+      padding-right: 28px;
+      text-align: right;
+    }
+    .w-cell {
+      position: relative;
+      box-sizing: border-box;
+      padding: 32px;
+      border: 1px solid var(--d-line);
+      margin: 0 -1px -1px 0;
+    }
+    .w-letter {
+      display: block;
+      font-family: var(--sans);
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--d-accent);
+    }
+    .w-name {
+      margin: 24px 0 0;
+      font-family: var(--sans);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .w-dyn {
+      margin: 8px 0 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .w-risk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 0;
+      color: inherit;
+    }
+    .w-risk::before {
+      content: '';
+      flex: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    /* the more generative conditions a world keeps, the deeper its colour */
+    .w-a {
+      border-color: var(--d-deep);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .w-a .w-letter {
+      color: #f2c14e;
+    }
+    .w-b,
+    .w-c {
+      background: var(--d-mid);
+    }
+    .w-d {
+      border: 1.5px dashed var(--d-accent);
+      background: var(--d-soft);
+    }
+    .w-moves {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+      margin: 20px 0 0;
+      padding-left: 32px;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .w-moves p {
+      margin: 0;
+    }
+    .w-text {
+      max-width: 760px;
+      margin: 64px 0 0;
+    }
+    .w-text p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      .worlds {
+        grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(220px, auto) minmax(220px, auto);
+      }
+      .w-col {
+        padding: 0 0 10px 12px;
+        font-size: 11px;
+      }
+      .w-row {
+        padding: 0;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        justify-self: center;
+        text-align: center;
+        font-size: 11px;
+      }
+      .w-cell {
+        padding: 16px 12px;
+      }
+      .w-letter {
+        font-size: 40px;
+      }
+      .w-name {
+        margin-top: 14px;
+        font-size: 16px;
+      }
+      .w-dyn {
+        font-size: 15px;
+      }
+      .w-risk {
+        margin-top: 16px;
+        font-size: 10px;
+      }
+      .w-moves {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 6px;
+        padding-left: 0;
+        font-size: 16px;
+      }
+      .w-text p {
+        font-size: 18px;
+      }
+    }
+
     /* ---------- the typologies: tables ---------- */
     .typology {
       width: 100%;
@@ -495,12 +643,13 @@
   <main class="page-main">
     <div class="diagram-top wide-top">
     <h1 class="page-title"><a class="heading-link title-top" href="#">Diagrams &amp; Typologies</a></h1>
-    <p class="diagram-desc">Four ways of seeing fundamental conflict theory: the chain from its generative conditions to existential risk, the levels of diagnosis beneath rivalrous dynamics, the three domains of conflict, and the two responses to them.</p>
+    <p class="diagram-desc">Five ways of seeing fundamental conflict theory: the chain from its generative conditions to existential risk, the levels of diagnosis beneath rivalrous dynamics, the three domains of conflict, the two responses to them, and the four possible world-conditions.</p>
     <div class="view-tabs" role="tablist" aria-label="Diagrams">
       <button type="button" role="tab" id="tab-chain" aria-controls="chain" aria-selected="true">The Chain</button>
       <button type="button" role="tab" id="tab-levels" aria-controls="levels" aria-selected="false">The Levels</button>
       <button type="button" role="tab" id="tab-domains" aria-controls="domains" aria-selected="false">The Domains</button>
       <button type="button" role="tab" id="tab-responses" aria-controls="responses" aria-selected="false">The Responses</button>
+      <button type="button" role="tab" id="tab-worlds" aria-controls="worlds" aria-selected="false">The Worlds</button>
     </div>
     </div>
 
@@ -609,6 +758,54 @@
           <tr><th scope="row">Leaving</th><td>Multi-polar dynamics, which may continue</td><td class="t-fct">Post-scarcity and cultural convergence</td></tr>
         </tbody>
       </table>
+    </section>
+    <section class="d-view" id="worlds" role="tabpanel" aria-labelledby="tab-worlds" hidden>
+      <h2>Four Possible World-Conditions</h2>
+      <p class="view-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
+      <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; B, Malthusian Monoculture, reduced risk; C, Paretotopian Pluralism, reduced risk; D, Paretotopian Convergence of Civilisations, lowest risk">
+        <span aria-hidden="true"></span>
+        <p class="w-col d-label">Cultural divergence</p>
+        <p class="w-col d-label">Cultural convergence</p>
+
+        <p class="w-row d-label">Scarcity</p>
+        <div class="w-cell w-a">
+          <span class="w-letter">A</span>
+          <p class="w-name">Malthusian Clash of Civilisations</p>
+          <p class="w-dyn">Resource and memetic competition</p>
+          <p class="w-risk d-label">Highest risk</p>
+        </div>
+        <div class="w-cell w-b">
+          <span class="w-letter">B</span>
+          <p class="w-name">Malthusian Monoculture</p>
+          <p class="w-dyn">Resource competition only</p>
+          <p class="w-risk d-label">Reduced risk</p>
+        </div>
+
+        <p class="w-row d-label">Post-scarcity</p>
+        <div class="w-cell w-c">
+          <span class="w-letter">C</span>
+          <p class="w-name">Paretotopian Pluralism</p>
+          <p class="w-dyn">Memetic competition only</p>
+          <p class="w-risk d-label">Reduced risk</p>
+        </div>
+        <div class="w-cell w-d">
+          <span class="w-letter">D</span>
+          <p class="w-name">Paretotopian Convergence of Civilisations</p>
+          <p class="w-dyn">Neither condition: superabundance and metamodernism</p>
+          <p class="w-risk d-label">Lowest risk</p>
+        </div>
+
+        <div class="w-moves">
+          <p>&rarr; This transition (moving right) removes the divergence driver</p>
+          <p>&darr; This transition (moving down) removes the scarcity driver</p>
+        </div>
+      </div>
+      <div class="w-text">
+        <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
+        <p>Each condition carries its own dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
+        <p>In World A both dynamics operate and reinforce each other, which makes it the most dangerous. Worlds B and C each remove one condition but not the other, so risk is reduced but not zero.</p>
+        <p>Only World D removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
+      </div>
     </section>
   </main>
 
