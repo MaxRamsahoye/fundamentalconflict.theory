@@ -408,10 +408,19 @@
     }
 
     /* ---------- the worlds: two conditions crossed, four world-conditions ---------- */
+    /* the matrix as wide as the text, its left edge on the text's; where
+       there is room its row labels hang in the margin to the left */
     .worlds {
+      --w-label: 130px;
       display: grid;
-      grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: auto minmax(300px, auto) minmax(300px, auto);
+      grid-template-columns: var(--w-label) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(236px, auto) minmax(236px, auto);
+      max-width: calc(760px + var(--w-label));
+    }
+    @media (min-width: 1340px), (min-width: 1120px) and (max-width: 1180px) {
+      .worlds {
+        margin-left: calc(-1 * var(--w-label));
+      }
     }
     .w-col,
     .w-row {
@@ -419,53 +428,53 @@
       color: var(--canvas-ink);
     }
     .w-col {
-      padding: 0 0 16px 32px;
+      padding: 0 0 14px 26px;
     }
     .w-row {
       align-self: center;
-      padding-right: 28px;
+      padding-right: 24px;
       text-align: right;
     }
     .w-cell {
       position: relative;
       box-sizing: border-box;
-      padding: 32px;
+      padding: 26px;
       border: 1px solid var(--d-line);
       margin: 0 -1px -1px 0;
     }
     .w-letter {
       display: block;
       font-family: var(--sans);
-      font-size: 64px;
+      font-size: 48px;
       font-weight: 300;
       line-height: 1;
       color: var(--d-accent);
     }
     .w-name {
-      margin: 24px 0 0;
+      margin: 18px 0 0;
       font-family: var(--sans);
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
     .w-dyn {
-      margin: 8px 0 0;
-      font-size: 20px;
+      margin: 6px 0 0;
+      font-size: 18px;
       line-height: 1.35;
     }
     .w-risk {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 28px 0 0;
+      margin: 22px 0 0;
       color: inherit;
     }
     .w-risk::before {
       content: '';
       flex: none;
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: currentColor;
     }
@@ -490,15 +499,14 @@
       grid-column: 2 / -1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 32px;
-      margin: 20px 0 0;
-      padding-left: 32px;
-      font-size: 18px;
+      margin: 16px 0 0;
+      font-size: 16px;
       font-style: italic;
       color: var(--muted);
     }
     .w-moves p {
       margin: 0;
+      padding: 0 20px 0 26px;
     }
     .w-text {
       max-width: 760px;
@@ -511,6 +519,7 @@
     }
     @media (max-width: 760px) {
       .worlds {
+        --w-label: 34px;
         grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
         grid-template-rows: auto minmax(220px, auto) minmax(220px, auto);
       }
@@ -549,6 +558,9 @@
         row-gap: 6px;
         padding-left: 0;
         font-size: 16px;
+      }
+      .w-moves p {
+        padding: 0;
       }
       .w-text p {
         font-size: 18px;
