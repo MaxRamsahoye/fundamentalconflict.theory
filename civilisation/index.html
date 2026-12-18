@@ -710,7 +710,6 @@
             h += about(key);
           }
           var others = rows.filter(function (row) { return row.cells[0] !== el && row !== tr; });
-          if (key !== 'col' && key !== 'intro' && others.length) h += '<div class="p-related"><span class="d-label">The other ' + noun + '</span>' + others.map(function (row) { return '<button type="button" data-go="' + row.cells[0].dataset.part + '">' + rowName(row) + '</button>'; }).join('') + '</div>';
           return h;
         }
         function update() {

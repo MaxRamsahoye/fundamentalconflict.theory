@@ -424,12 +424,12 @@
       max-width: none;
     }
     .worlds {
-      --w-label: 130px;
+      --w-label: 150px;
       display: grid;
       grid-template-columns: var(--w-label) minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto minmax(263px, auto) minmax(263px, auto);
     }
-    @media (min-width: 1140px) {
+    @media (min-width: 1180px) {
       .worlds {
         margin-left: calc(-1 * var(--w-label));
       }
@@ -440,11 +440,11 @@
       color: var(--canvas-ink);
     }
     .w-col {
-      padding: 0 0 14px 30px;
+      padding: 0 0 24px 30px;   /* room between the labels and the matrix */
     }
     .w-row {
       align-self: center;
-      padding-right: 24px;
+      padding-right: 40px;
       text-align: right;
     }
     .w-cell {
@@ -531,12 +531,12 @@
     }
     @media (max-width: 760px) {
       .worlds {
-        --w-label: 34px;
-        grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+        --w-label: 44px;
+        grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
         grid-template-rows: auto minmax(220px, auto) minmax(220px, auto);
       }
       .w-col {
-        padding: 0 0 10px 12px;
+        padding: 0 0 16px 12px;
         font-size: 11px;
       }
       .w-row {
@@ -1141,8 +1141,6 @@
             seen[k] = 1;
             return parts.some(function (o) { return o.dataset.part === k; });
           });
-          // (the Worlds' panel goes without its connected parts)
-          if (links.length && !root.classList.contains('worlds')) h += '<div class="p-related"><span class="d-label">Connected</span>' + links.map(function (k) { return '<button type="button" data-go="' + k + '">' + C[k].t + '</button>'; }).join('') + '</div>';
           return h;
         }
         function update() {
