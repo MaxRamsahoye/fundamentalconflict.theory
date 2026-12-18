@@ -959,7 +959,6 @@
       <button type="button" role="tab" id="tab-levels" aria-controls="levels" aria-selected="false">Diagnosis</button>
       <button type="button" role="tab" id="tab-domains" aria-controls="domains" aria-selected="false">Domains</button>
       <button type="button" role="tab" id="tab-responses" aria-controls="responses" aria-selected="false">Theories</button>
-      <button type="button" role="tab" id="tab-worlds" aria-controls="worlds" aria-selected="false">Worlds</button>
     </div>
     </div>
 
@@ -1072,58 +1071,6 @@
         </tbody>
       </table>
       <div class="d-panel" aria-live="polite"></div>
-    </section>
-    <section class="d-view" id="worlds" role="tabpanel" aria-labelledby="tab-worlds" hidden>
-      <h2>Four Possible World-Conditions</h2>
-      <p class="view-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
-      <div class="w-colours d-label">
-        <button type="button" role="switch" aria-checked="false" aria-label="Site colours"><span class="w-sw-colour">Colour</span><span class="w-sw-track" aria-hidden="true"><span class="w-sw-knob"></span></span><span class="w-sw-site">Site</span></button>
-      </div>
-      <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; C, Malthusian Monoculture, reduced risk; D, Paretotopian Pluralism, reduced risk; B, Paretotopian Convergence of Civilisations, lowest risk">
-        <span aria-hidden="true"></span>
-        <p class="w-col d-label" data-part="divergence">Cultural divergence</p>
-        <p class="w-col d-label" data-part="convergence">Cultural convergence</p>
-
-        <p class="w-row d-label" data-part="scarcity">Scarcity</p>
-        <div class="w-cell w-a" data-part="world-a">
-          <span class="w-letter">A</span>
-          <p class="w-name">Malthusian Clash of Civilisations</p>
-          <p class="w-dyn">Resource and memetic competition</p>
-          <p class="w-risk d-label">Highest risk</p>
-        </div>
-        <div class="w-cell w-b" data-part="world-c">
-          <span class="w-letter">C</span>
-          <p class="w-name">Malthusian Monoculture</p>
-          <p class="w-dyn">Resource competition only</p>
-          <p class="w-risk d-label">Reduced risk</p>
-        </div>
-
-        <p class="w-row d-label" data-part="post-scarcity">Post-scarcity</p>
-        <div class="w-cell w-c" data-part="world-d">
-          <span class="w-letter">D</span>
-          <p class="w-name">Paretotopian Pluralism</p>
-          <p class="w-dyn">Memetic competition only</p>
-          <p class="w-risk d-label">Reduced risk</p>
-        </div>
-        <div class="w-cell w-d" data-part="world-b">
-          <span class="w-letter">B</span>
-          <p class="w-name">Paretotopian Convergence of Civilisations</p>
-          <p class="w-dyn">Neither condition: superabundance and metamodernism</p>
-          <p class="w-risk d-label">Lowest risk</p>
-        </div>
-
-        <div class="w-moves">
-          <p data-part="move-right">&rarr; This transition (moving right) removes the divergence driver</p>
-          <p data-part="move-down">&darr; This transition (moving down) removes the scarcity driver</p>
-        </div>
-      </div>
-      <div class="d-panel" aria-live="polite"></div>
-      <div class="w-text">
-        <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
-        <p>Each condition carries its own dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
-        <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
-        <p>Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
-      </div>
     </section>
   </main>
 
@@ -1294,26 +1241,6 @@
       });
     })();
 
-    // the worlds' colours: the site's or by risk, remembered
-    (function () {
-      // one switch: off, the worlds are coloured by risk; on, the site's
-      var btn = document.querySelector('.w-colours button');
-      var parts = document.querySelectorAll('.worlds, .w-text, #worlds .d-panel');
-      function set(mode) {
-        btn.setAttribute('aria-checked', mode === 'site' ? 'true' : 'false');
-        [].forEach.call(parts, function (el) { el.classList.toggle('risk', mode === 'risk'); });
-      }
-      // by risk unless the reader has chosen the site's colours
-      var saved = 'risk';
-      try { saved = localStorage.getItem('fct.worldsColour') === 'site' ? 'site' : 'risk'; } catch (e) {}
-      set(saved);
-      btn.addEventListener('click', function () {
-        var mode = btn.getAttribute('aria-checked') === 'true' ? 'risk' : 'site';
-        set(mode);
-        try { localStorage.setItem('fct.worldsColour', mode); } catch (e) {}
-      });
-    })();
-
     // the tabs: one view at a time, kept in the address (#levels, …)
     (function () {
       var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
@@ -1339,6 +1266,8 @@
           show(next.getAttribute('aria-controls'), true).focus();
         });
       });
+      // (the Worlds, once a view here, now have their own page)
+      if (location.hash === '#worlds') location.replace('../worlds/');
       function fromHash() { show(location.hash.slice(1), false); }
       window.addEventListener('hashchange', fromHash);
       fromHash();
@@ -1348,6 +1277,6 @@
   <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
 
   <script src="../assets/site.js?v=12bdf40a" data-base="../"></script>
-  <script src="../assets/tools.js?v=fbb0d968"></script>
+  <script src="../assets/tools.js?v=86932306"></script>
 </body>
 </html>

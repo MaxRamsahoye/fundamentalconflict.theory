@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Four possible world-conditions: material scarcity or post-scarcity crossed with cultural divergence or convergence, and the risk each carries.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=4" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=4">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=4">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=4">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('fct.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('fct.themeSystem') !== sys) { t = null; localStorage.removeItem('fct.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('fct.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // gold links (c): on by default
+      if (localStorage.getItem('fct.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): the cover’s navy by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('fct.bandColour') || 'purple';
+      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Four Possible World-Conditions — Fundamental Conflict Theory</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fundamental Conflict Theory">
+  <meta property="og:title" content="Four Possible World-Conditions — Fundamental Conflict Theory">
+  <meta property="og:description" content="Four possible world-conditions: material scarcity or post-scarcity crossed with cultural divergence or convergence, and the risk each carries.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/fundamentalconflict.theory/worlds/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/fundamentalconflict.theory/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fundamental Conflict Theory: Generative Conditions of Multi-Polar Dynamics, by Max Ramsahoye">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=0cd01b6e" rel="stylesheet">
+  <style>
+    /* with no band, the corner controls and the top menu keep the page's
+       own colours whatever the band setting */
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+      --link-blue: #8b6f2d;
+    }
+
+    /* the diagrams' own colours: navy for the generative conditions, gold
+       for what follows from them, hairlines in the text's colour */
+    :root {
+      --d-line: rgba(0, 0, 0, 0.28);
+      --d-soft: rgba(29, 42, 58, 0.06);
+      --d-mid: rgba(29, 42, 58, 0.14);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #8b6f2d;
+    }
+    html[data-theme="dark"] {
+      --d-line: rgba(255, 255, 255, 0.3);
+      --d-soft: rgba(244, 238, 223, 0.05);
+      --d-mid: rgba(244, 238, 223, 0.11);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #f2c14e;
+    }
+
+    .diagram-top {
+      margin-bottom: 64px;
+    }
+
+    .diagram-desc {
+      max-width: 760px;
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    /* the site's name in the top-right corner */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: absolute;
+      z-index: 10;
+      top: 32px;
+      right: 40px;
+      left: auto;
+      bottom: auto;
+      margin: 0;
+      text-align: right;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 26px;
+        right: 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 22px;
+      }
+    }
+
+    /* the views: one at a time, chosen from the tabs */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin: 48px 0 0;
+      font-family: var(--mono-caps);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .view-tabs button {
+      padding: 0 0 4px;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .view-tabs button:hover {
+      color: var(--canvas-ink);
+    }
+    .view-tabs button[aria-selected="true"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--d-accent);
+    }
+
+    .d-view {
+      width: var(--wide-col);
+      margin: 0 0 0 calc((100% - var(--wide-col)) / 2);
+    }
+    .d-view[hidden] {
+      display: none;
+    }
+    .d-view > h2 {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    html.serif-headings .d-view > h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 32px;
+    }
+    .view-desc {
+      max-width: 760px;
+      margin: 0 0 48px;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .d-source {
+      max-width: 760px;
+      margin: 40px 0 0;
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .d-source a {
+      color: inherit;
+    }
+
+    /* small capitals labels */
+    .d-label {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- the chain: a stage on each row, its parts as boxes ---------- */
+    .chain {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      column-gap: 32px;
+    }
+    .c-label {
+      align-self: center;
+      margin: 0;
+      text-align: right;
+    }
+    .c-boxes {
+      display: grid;
+      grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+      gap: 14px;
+    }
+    .c-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 72px;
+      box-sizing: border-box;
+      padding: 14px 18px;
+      border: 1.5px solid var(--d-line);
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .c-box small {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+    .c-root .c-box {
+      border-color: var(--d-deep);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .c-risk .c-box {
+      border-color: var(--d-accent);
+    }
+    .c-exit .c-box {
+      border-style: dashed;
+      border-color: var(--d-accent);
+      background: var(--d-soft);
+    }
+    /* the arrows between the stages, with what joins them */
+    .c-arrow {
+      grid-column: 2;
+      position: relative;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c-arrow::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 10px;
+      left: 50%;
+      border-left: 1.5px solid var(--d-line);
+    }
+    .c-arrow::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid var(--d-line);
+      border-bottom: 1.5px solid var(--d-line);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .c-arrow span {
+      position: relative;
+      z-index: 1;
+      padding: 2px 10px;
+      background: var(--canvas-bg);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+    }
+    .c-arrow.c-ai span {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--d-accent);
+    }
+    .c-break {
+      grid-column: 1 / -1;
+      height: 56px;
+    }
+    .c-note {
+      grid-column: 2;
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .chain {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .c-label {
+        margin: 0 0 10px;
+        text-align: left;
+      }
+      .c-arrow,
+      .c-note {
+        grid-column: 1;
+      }
+      .c-box {
+        min-height: 60px;
+        padding: 12px 10px;
+        font-size: 16px;
+      }
+      .c-box small {
+        font-size: 15px;
+      }
+      .c-boxes.wrap3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ---------- the levels: strata, the deepest last ---------- */
+    .levels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .l-tier {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: center;
+      padding: 30px 32px;
+    }
+    .l-tier:nth-of-type(1) { background: var(--d-soft); }
+    .l-tier:nth-of-type(2) { background: var(--d-mid); }
+    .l-tier:nth-of-type(3) {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .l-tier:nth-of-type(3) .d-label {
+      color: rgba(244, 238, 223, 0.7);
+    }
+    .l-tier .d-label span {
+      display: block;
+      margin-top: 6px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .l-text {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .l-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 32px 14px calc(200px + 64px);
+      font-size: 18px;
+      font-style: italic;
+    }
+    .l-link::before {
+      content: '\2191';
+      font-style: normal;
+      color: var(--d-accent);
+    }
+    @media (max-width: 760px) {
+      .l-tier {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 10px;
+        padding: 24px 20px;
+      }
+      .l-text {
+        font-size: 19px;
+      }
+      .l-link {
+        padding: 12px 20px;
+        font-size: 17px;
+      }
+    }
+
+    /* ---------- the worlds: two conditions crossed, four world-conditions ---------- */
+    /* with the Worlds shown, the whole column (the page's title and
+       description too) widens to 920px, centred on the page; the matrix
+       is as wide as the column, its left edge on the text's, and where
+       there is room its row labels hang in the margin to the left */
+    body {
+      --worlds-col: min(920px, 100vw - 48px);
+    }
+    body[data-view="worlds"] .diagram-top.wide-top,
+    body[data-view="worlds"] #worlds {
+      width: var(--worlds-col);
+      margin-left: calc((100% - var(--worlds-col)) / 2);
+    }
+    body[data-view="worlds"] :is(.diagram-desc, #worlds > *, .w-text, .d-panel) {
+      max-width: none;
+    }
+    .worlds {
+      --w-label: 130px;
+      display: grid;
+      grid-template-columns: var(--w-label) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(290px, auto) minmax(290px, auto);
+    }
+    @media (min-width: 1240px) {
+      .worlds {
+        margin-left: calc(-1 * var(--w-label));
+      }
+    }
+    .w-col,
+    .w-row {
+      margin: 0;
+      color: var(--canvas-ink);
+    }
+    .w-col {
+      padding: 0 0 14px 34px;
+    }
+    .w-row {
+      align-self: center;
+      padding-right: 24px;
+      text-align: right;
+    }
+    .w-cell {
+      position: relative;
+      box-sizing: border-box;
+      padding: 34px;
+      border: 1px solid var(--d-line);
+      margin: 0 -1px -1px 0;
+    }
+    .w-letter {
+      display: block;
+      font-family: var(--sans);
+      font-size: 68px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--d-accent);
+    }
+    .w-name {
+      margin: 22px 0 0;
+      font-family: var(--sans);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .w-dyn {
+      margin: 8px 0 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .w-risk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 0;
+      color: inherit;
+    }
+    .w-risk::before {
+      content: '';
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    /* the more generative conditions a world keeps, the deeper its colour */
+    .w-a {
+      border-color: var(--d-deep);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .w-a .w-letter {
+      color: #f2c14e;
+    }
+    .w-b,
+    .w-c {
+      background: var(--d-mid);
+    }
+    .w-d {
+      border: 1.5px dashed var(--d-accent);
+      background: var(--d-soft);
+    }
+    .w-moves {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 16px 0 0;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .w-moves p {
+      margin: 0;
+      padding: 0 20px 0 34px;
+    }
+    .w-text {
+      max-width: 760px;
+      margin: 64px 0 0;
+    }
+    .w-text p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      .worlds {
+        --w-label: 34px;
+        grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(220px, auto) minmax(220px, auto);
+      }
+      .w-col {
+        padding: 0 0 10px 12px;
+        font-size: 11px;
+      }
+      .w-row {
+        padding: 0;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        justify-self: center;
+        text-align: center;
+        font-size: 11px;
+      }
+      .w-cell {
+        padding: 16px 12px;
+      }
+      .w-letter {
+        font-size: 40px;
+      }
+      .w-name {
+        margin-top: 14px;
+        font-size: 16px;
+      }
+      .w-dyn {
+        font-size: 15px;
+      }
+      .w-risk {
+        margin-top: 16px;
+        font-size: 10px;
+      }
+      .w-moves {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 6px;
+        padding-left: 0;
+        font-size: 16px;
+      }
+      .w-moves p {
+        padding: 0;
+      }
+      .w-text p {
+        font-size: 18px;
+      }
+    }
+
+    /* the worlds' colours: a switch between colour (by risk: red, amber,
+       green) and the site's (by depth) */
+    .w-colours {
+      display: flex;
+      margin: -16px 0 40px;
+    }
+    .w-colours button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .w-colours button:focus-visible {
+      outline: 2px solid var(--d-accent);
+      outline-offset: 4px;
+    }
+    /* the side chosen is in ink, the other muted */
+    .w-colours button[aria-checked="false"] .w-sw-colour,
+    .w-colours button[aria-checked="true"] .w-sw-site {
+      color: var(--canvas-ink);
+    }
+    .w-sw-track {
+      position: relative;
+      flex: none;
+      width: 38px;
+      height: 20px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--risk-high), var(--risk-mid), var(--risk-low));
+      transition: background 0.25s ease;
+    }
+    .w-sw-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .w-colours button[aria-checked="true"] .w-sw-track {
+      background: var(--d-deep);
+      box-shadow: inset 0 0 0 1px var(--d-line);
+    }
+    .w-colours button[aria-checked="true"] .w-sw-knob {
+      transform: translateX(18px);
+      background: #f2c14e;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .w-sw-track, .w-sw-knob { transition: none; }
+    }
+    :root {
+      --risk-high: #b23a26;
+      --risk-high-bg: #f7e1dc;
+      --risk-mid: #94650c;
+      --risk-mid-bg: #f6ebd3;
+      --risk-low: #2c7a47;
+      --risk-low-bg: #dff0e4;
+    }
+    html[data-theme="dark"] {
+      --risk-high: #e8604c;
+      --risk-high-bg: #321e1e;
+      --risk-mid: #e8b04b;
+      --risk-mid-bg: #332a1c;
+      --risk-low: #5bb878;
+      --risk-low-bg: #1b2b23;
+    }
+    .worlds.risk .w-cell {
+      border: 1px solid var(--d-line);
+      color: var(--canvas-ink);
+    }
+    .worlds.risk .w-a { background: var(--risk-high-bg); }
+    .worlds.risk :is(.w-b, .w-c) { background: var(--risk-mid-bg); }
+    .worlds.risk .w-d { background: var(--risk-low-bg); }
+    .worlds.risk .w-a :is(.w-letter, .w-risk) { color: var(--risk-high); }
+    .worlds.risk :is(.w-b, .w-c) :is(.w-letter, .w-risk) { color: var(--risk-mid); }
+    .worlds.risk .w-d :is(.w-letter, .w-risk) { color: var(--risk-low); }
+    .w-text.risk .w-ref-a { color: var(--risk-high); }
+    .w-text.risk .w-ref-bc { color: var(--risk-mid); }
+    .w-text.risk .w-ref-d { color: var(--risk-low); }
+
+    /* the Worlds' panel, with a world chosen, takes that world's colours */
+    #worlds .d-panel[data-tone] {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
+    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: color-mix(in srgb, var(--d-deep-ink) 72%, transparent);
+    }
+    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.p-title, .p-related button:hover, a) {
+      color: var(--d-deep-ink);
+    }
+    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) .p-quote {
+      border-color: rgba(244, 238, 223, 0.35);
+    }
+    #worlds .d-panel:is([data-tone="b"], [data-tone="c"]) {
+      background: var(--d-mid);
+    }
+    #worlds .d-panel[data-tone="d"] {
+      background: var(--d-soft);
+      outline: 1.5px dashed var(--d-accent);
+      outline-offset: -1.5px;
+    }
+    /* by risk: red, amber, green, as the matrix */
+    #worlds .d-panel.risk[data-tone] {
+      color: var(--canvas-ink);
+      outline: 0;
+    }
+    #worlds .d-panel.risk[data-tone] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    #worlds .d-panel.risk[data-tone] :is(.p-title, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    #worlds .d-panel.risk[data-tone] .p-quote {
+      border-color: var(--d-line);
+    }
+    /* (a part not a world: navy, as World A, in the site's colours; the
+       panel's own gold wash by risk) */
+    #worlds .d-panel.risk[data-tone="n"] {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    #worlds .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
+    #worlds .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
+    #worlds .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
+
+    /* ---------- every part of a diagram can be hovered and selected;
+       its material shows in the panel below ---------- */
+    [data-part] {
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
+    }
+    [data-part]:focus {
+      outline: none;
+    }
+    /* with a part in view, the rest of its diagram recedes, but for the
+       parts connected to it */
+    .is-dim [data-part]:not(.is-on):not(.is-rel),
+    .is-dim :is(.c-arrow:not([data-part]), .c-note, .c-label:not([data-part])) {
+      opacity: 0.32;
+    }
+    /* the boxes take an outline in the accent and a shadow */
+    :is(.c-box, .w-cell, .l-tier).is-on {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid var(--d-accent);
+      outline-offset: 3px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+    :is(.c-box, .w-cell, .l-tier).is-rel {
+      outline: 1px solid var(--d-accent);
+      outline-offset: 3px;
+    }
+    /* labels, links and table cells take the accent colour */
+    :is(.c-label, .w-col, .w-row, .l-link, .w-moves p).is-on,
+    .c-arrow.is-on span {
+      color: var(--d-accent);
+    }
+    :is(.c-label, .w-col, .w-row, .l-link, .w-moves p).is-on {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 5px;
+    }
+    .c-arrow.is-on::before,
+    .c-arrow.is-on::after {
+      border-color: var(--d-accent);
+    }
+    .typology :is(th, td)[data-part].is-on {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    .typology :is(th, td)[data-part].is-rel {
+      background: color-mix(in srgb, var(--d-accent) 7%, transparent);
+    }
+    .typology .t-fct.is-on {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+    }
+    /* the cells set in a little, so that their highlight has room */
+    .d-view .typology th,
+    .d-view .typology td {
+      padding-left: 10px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-part] { transition: none; }
+    }
+
+    /* the panel below each diagram */
+    .d-panel {
+      max-width: 760px;
+      margin: 48px 0 0;
+      padding: 22px 24px 24px;
+      /* in the style of a part in view: the accent wash, the accent rule */
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    .d-panel .p-hint {
+      margin: 0;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .d-panel .p-kind {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .d-panel .p-title {
+      margin: 0 0 14px;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .d-panel .p-cell {
+      margin: 0 0 16px;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .d-panel .p-cell .d-label {
+      margin-right: 10px;
+    }
+    .d-panel p {
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    .d-panel .p-quote {
+      margin: 0 0 16px;
+      padding: 0 0 0 20px;
+      border-left: 1.5px solid var(--d-line);
+    }
+    .d-panel .p-quote p {
+      margin: 0;
+      font-style: italic;
+    }
+    .d-panel .p-source,
+    .d-panel .p-links {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .d-panel .p-source a,
+    .d-panel .p-links a {
+      color: inherit;
+    }
+    .d-panel .p-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+      margin: 20px 0 0;
+    }
+    .d-panel .p-related button {
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid var(--d-accent);
+      background: none;
+      color: var(--canvas-ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .d-panel .p-related button:hover {
+      color: var(--d-accent);
+    }
+    @media (max-width: 760px) {
+      .d-panel .p-title { font-size: 22px; }
+      .d-panel p { font-size: 17px; }
+    }
+
+    /* ---------- the typologies: tables ---------- */
+    .typology {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .typology caption {
+      caption-side: bottom;
+      padding-top: 24px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .typology th,
+    .typology td {
+      padding: 20px 20px 20px 0;
+      border-bottom: 1px solid var(--d-line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .typology thead th {
+      padding-top: 0;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--canvas-ink);
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .typology tbody th {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .typology tbody th small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0;
+    }
+    .typology .t-fct {
+      background: var(--d-soft);
+      padding-left: 20px;
+    }
+    .typology thead .t-fct {
+      background: none;
+      color: var(--d-accent);
+    }
+    .typology col.t-head { width: 22%; }
+    @media (max-width: 760px) {
+      .typology th,
+      .typology td {
+        padding: 14px 12px 14px 0;
+        font-size: 17px;
+      }
+      .typology tbody th {
+        font-size: 16px;
+      }
+      .typology tbody th small {
+        font-size: 15px;
+      }
+      .typology .t-fct {
+        padding-left: 12px;
+      }
+      .typology col.t-head { width: 28%; }
+    }
+  </style>
+</head>
+<body class="no-band" data-view="worlds">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+
+  <main class="page-main">
+    <div class="diagram-top wide-top">
+    <h1 class="page-title"><a class="heading-link title-top" href="#">Four Possible World-Conditions</a></h1>
+    <p class="diagram-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
+    </div>
+
+    <section class="d-view" id="worlds">
+      <div class="w-colours d-label">
+        <button type="button" role="switch" aria-checked="false" aria-label="Site colours"><span class="w-sw-colour">Colour</span><span class="w-sw-track" aria-hidden="true"><span class="w-sw-knob"></span></span><span class="w-sw-site">Site</span></button>
+      </div>
+      <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; C, Malthusian Monoculture, reduced risk; D, Paretotopian Pluralism, reduced risk; B, Paretotopian Convergence of Civilisations, lowest risk">
+        <span aria-hidden="true"></span>
+        <p class="w-col d-label" data-part="divergence">Cultural divergence</p>
+        <p class="w-col d-label" data-part="convergence">Cultural convergence</p>
+
+        <p class="w-row d-label" data-part="scarcity">Scarcity</p>
+        <div class="w-cell w-a" data-part="world-a">
+          <span class="w-letter">A</span>
+          <p class="w-name">Malthusian Clash of Civilisations</p>
+          <p class="w-dyn">Resource and memetic competition</p>
+          <p class="w-risk d-label">Highest risk</p>
+        </div>
+        <div class="w-cell w-b" data-part="world-c">
+          <span class="w-letter">C</span>
+          <p class="w-name">Malthusian Monoculture</p>
+          <p class="w-dyn">Resource competition only</p>
+          <p class="w-risk d-label">Reduced risk</p>
+        </div>
+
+        <p class="w-row d-label" data-part="post-scarcity">Post-scarcity</p>
+        <div class="w-cell w-c" data-part="world-d">
+          <span class="w-letter">D</span>
+          <p class="w-name">Paretotopian Pluralism</p>
+          <p class="w-dyn">Memetic competition only</p>
+          <p class="w-risk d-label">Reduced risk</p>
+        </div>
+        <div class="w-cell w-d" data-part="world-b">
+          <span class="w-letter">B</span>
+          <p class="w-name">Paretotopian Convergence of Civilisations</p>
+          <p class="w-dyn">Neither condition: superabundance and metamodernism</p>
+          <p class="w-risk d-label">Lowest risk</p>
+        </div>
+
+        <div class="w-moves">
+          <p data-part="move-right">&rarr; This transition (moving right) removes the divergence driver</p>
+          <p data-part="move-down">&darr; This transition (moving down) removes the scarcity driver</p>
+        </div>
+      </div>
+      <div class="d-panel" aria-live="polite"></div>
+      <div class="w-text">
+        <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
+        <p>Each condition carries its own dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
+        <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
+        <p>Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <script>
+    // every part of a diagram: hover to bring it and what connects to it
+    // forward, select it (click, tap, Enter) to read its material below
+    (function () {
+      function q(t) { return '<blockquote class="p-quote"><p>' + t + '</p></blockquote>'; }
+      function p(t) { return '<p>' + t + '</p>'; }
+      function ext(href, label) { return '<a href="' + href + '" target="_blank" rel="noopener">' + label + '</a>'; }
+      var SRC = {
+        abstract: ['From the article’s', 'Abstract', '../#overview'],
+        context: ['From the article’s', 'Context', '../#context'],
+        intro: ['From the article’s', 'Introduction', '../#intro'],
+        civ: ['See', '5X, 5C and 5E Civilisation', '../civilisation/']
+      };
+      var THESIS = 'The thesis of FCT is that civilisation’s <em>super-structural separation</em> into a multi-agent world-system, emerges from conditions of <em>material scarcity</em> and <em>cultural divergence</em> which creates competition and conflict over <em>matter</em> and over <em>minds</em>.';
+      var AI = 'Across all three domains, increasingly powerful AI enables their victory conditions: decisive military advantage, psycho-social engineering and total industry automation – posing existential risks in the process – extreme power concentration, desired dystopia and gradual disempowerment (leading to a permanent underclass or exterminism).';
+      var EXIT = 'Exiting these conditions is imperative for the macrosecurity of civilisation as a whole. Beyond its perils, increasingly powerful AI, integrated with new forms of political economy and societal-epistemic infrastructure, could instead aid in realising post-scarcity and cultural convergence.';
+      var WAR = 'Since its inception, civilisation has been in a ‘state of war’: throughout its history, there has always been war happening <em>somewhere in some form</em> both between separate societies and within a single society: <em>inter</em>-group and <em>intra</em>-group rivalry across kinetic, memetic and economic domains (class warfare).';
+      var SCHM = 'Daniel Schmachtenberger claims that ‘all (human induced) existential and catastrophic risks are symptoms of two underlying generator functions’, principally ‘rivalrous (win-lose) games multiplied by exponential technology’.';
+      var DEEPER = 'Schmachtenberger has correctly identified a ‘generator function’ – where a specific input causes a specific output – just, not the most fundamental. It can equally be asked what is generating rivalrous dynamics? There is a deeper level of diagnosis relating to what I call generative conditions.';
+      var IN_DOMAIN = 'One of the three domains of civilisation’s ‘state of war’. In each, rivalry is both inter-group, between separate societies, and intra-group, within a single society.';
+      function domain(vc, risk) { return p(IN_DOMAIN) + p('Its victory condition, which increasingly powerful AI enables: <strong>' + vc + '</strong>. The existential risk it poses: <strong>' + risk + '</strong>.'); }
+      function victory(dom, risk) { return p('The victory condition of the ' + dom + ' domain, which increasingly powerful AI enables, posing the existential risk of ' + risk + '.') + q(AI); }
+      function risk(vc, dom) { return p('Posed by ' + vc + ', the victory condition of the ' + dom + ' domain, as increasingly powerful AI enables it.'); }
+
+      var C = {
+        'generative-conditions': { k: 'Stage', t: 'Generative conditions', b: q(THESIS) + p('Beneath Schmachtenberger’s generator functions, the deeper level of diagnosis: what generates rivalrous dynamics themselves.'), s: 'intro', r: ['scarcity', 'divergence', 'generator-functions', 'question'] },
+        'scarcity': { k: 'Generative condition', t: 'Material scarcity', b: q(THESIS) + p('Scarcity generates resource competition over matter.'), s: 'intro', r: ['separation', 'matter', 'post-scarcity', 'world-a', 'world-c'] },
+        'divergence': { k: 'Generative condition', t: 'Cultural divergence', b: q(THESIS) + p('Divergence generates memetic competition over mind.'), s: 'intro', r: ['separation', 'minds', 'convergence', 'world-a', 'world-d'] },
+        'separation': { k: 'Structural division', t: 'Super-structural separation', b: q('Destructive multi-polar dynamics emerge from the civilisation’s structural division into rival units, which is itself generated by material scarcity and cultural divergence.'), s: 'abstract', r: ['scarcity', 'divergence', 'matter', 'minds'] },
+        'competition': { k: 'Stage', t: 'Competition & conflict', b: q('These conditions create competition for control over matter and over minds.') + p('Its five dynamics, over matter and over mind alike – competition, conflict, control, conversion and completion – are set out as the typology of 5C Civilisation.'), s: 'abstract', l: 'civ', r: ['matter', 'minds'] },
+        'matter': { k: 'Competition & conflict', t: 'Over matter', b: p('Scarcity generates resource competition over matter.') + p('<strong>Competition</strong> over matter: the race for resources, markets, territory and technology. <strong>Conflict</strong>: resource wars, trade wars, sanctions, sabotage. <strong>Control</strong>: monopoly, enclosure, chokepoints, ownership of the means of production. <strong>Conversion</strong>: commons into property, nature into capital, people into labour.'), s: 'civ', r: ['scarcity', 'separation', 'minds'] },
+        'minds': { k: 'Competition & conflict', t: 'Over minds', b: p('Divergence generates memetic competition over mind.') + p('<strong>Competition</strong> over mind: the race for attention, belief, loyalty and influence. <strong>Conflict</strong>: culture wars, holy wars, ideological and information warfare. <strong>Control</strong>: censorship, propaganda, ownership of the channels of meaning. <strong>Conversion</strong>: proselytism, assimilation, ideological recruitment.'), s: 'civ', r: ['divergence', 'separation', 'matter'] },
+        'multipolar': { k: 'Stage', t: 'Multi-polar dynamics', b: q(WAR) + q('Whilst originally bounded by geography and technological immaturity, these <em>multi-agent dynamics</em> have now escalated to the point where civilisation and its state of war is now global and catastrophic, potentially even <em>existential</em>.'), s: 'intro', r: ['kinetic', 'memetic', 'economic'] },
+        'kinetic': { k: 'Domain', t: 'Kinetic', b: domain('decisive military advantage', 'extreme power concentration'), s: 'intro', r: ['military-advantage', 'power-concentration', 'ai'] },
+        'memetic': { k: 'Domain', t: 'Memetic', b: domain('psycho-social engineering', 'desired dystopia'), s: 'intro', r: ['psycho-social', 'dystopia', 'ai'] },
+        'economic': { k: 'Domain', t: 'Economic', b: p('The domain of class warfare.') + domain('total industry automation', 'gradual disempowerment, leading to a permanent underclass or exterminism'), s: 'intro', r: ['automation', 'disempowerment', 'ai'] },
+        'ai': { k: 'Across all three domains', t: 'Increasingly powerful AI', b: q(AI) + q(EXIT), s: 'intro', r: ['kinetic', 'memetic', 'economic', 'power-concentration', 'dystopia', 'disempowerment', 'post-scarcity', 'convergence'] },
+        'risks': { k: 'Stage', t: 'Existential risks', b: q(AI), s: 'intro', r: ['power-concentration', 'dystopia', 'disempowerment', 'ai'] },
+        'domains': { k: 'Typology', t: 'The three domains', b: q(WAR), s: 'intro', r: ['kinetic', 'memetic', 'economic'] },
+        'victory-conditions': { k: 'Typology', t: 'Victory conditions', b: q(AI), s: 'intro', r: ['military-advantage', 'psycho-social', 'automation'] },
+        'military-advantage': { k: 'Victory condition · kinetic', t: 'Decisive military advantage', b: victory('kinetic', 'extreme power concentration'), s: 'intro', r: ['kinetic', 'power-concentration'] },
+        'psycho-social': { k: 'Victory condition · memetic', t: 'Psycho-social engineering', b: victory('memetic', 'desired dystopia'), s: 'intro', r: ['memetic', 'dystopia'] },
+        'automation': { k: 'Victory condition · economic', t: 'Total industry automation', b: victory('economic', 'gradual disempowerment'), s: 'intro', r: ['economic', 'disempowerment'] },
+        'power-concentration': { k: 'Existential risk · kinetic', t: 'Extreme power concentration', b: risk('decisive military advantage', 'kinetic'), s: 'intro', x: [['https://80000hours.org/problem-profiles/extreme-power-concentration/', 'Extreme power concentration (80,000 Hours)']], r: ['kinetic', 'military-advantage', 'ai'] },
+        'dystopia': { k: 'Existential risk · memetic', t: 'Desired dystopia', b: risk('psycho-social engineering', 'memetic'), s: 'intro', x: [['https://mistakesweremade.substack.com/p/preventing-a-desired-dystopia-reducing', 'Desired dystopia (mistakesweremade.substack.com)']], r: ['memetic', 'psycho-social', 'ai'] },
+        'disempowerment': { k: 'Existential risk · economic', t: 'Gradual disempowerment', b: risk('total industry automation', 'economic') + p('It leads to a permanent underclass or exterminism.'), s: 'intro', x: [['https://gradual-disempowerment.ai/', 'Gradual disempowerment'], ['https://www.newyorker.com/culture/infinite-scroll/will-ai-trap-you-in-the-permanent-underclass', 'Permanent underclass (The New Yorker)'], ['https://jacobin.com/2011/12/four-futures', 'Exterminism (Jacobin)']], r: ['economic', 'automation', 'ai'] },
+        'exit': { k: 'Stage', t: 'The exit', b: q(EXIT), s: 'intro', r: ['post-scarcity', 'convergence'] },
+        'post-scarcity': { k: 'The exit from material scarcity', t: 'Post-scarcity', b: q(EXIT) + p('This transition (moving down, in the four world-conditions) removes the scarcity driver.'), s: 'intro', r: ['scarcity', 'ai', 'world-d', 'world-b', 'move-down'] },
+        'convergence': { k: 'The exit from cultural divergence', t: 'Cultural convergence', b: q(EXIT) + p('This transition (moving right, in the four world-conditions) removes the divergence driver.'), s: 'intro', r: ['divergence', 'ai', 'world-c', 'world-b', 'move-right'] },
+        'symptoms': { k: 'Level', t: 'Symptoms', b: q(SCHM), s: 'context', r: ['symptoms-of', 'generator-functions'] },
+        'symptoms-of': { k: 'Between the levels', t: 'Are symptoms of', b: q(SCHM), s: 'context', r: ['symptoms', 'generator-functions'] },
+        'generator-functions': { k: 'Level · Schmachtenberger (2017)', t: 'Generator functions', b: q(SCHM) + p('Read ' + ext('https://civilizationemerging.com/solving-generator-function/', '<em>Solving the Generator Functions of Existential Risk</em>') + ' (Civilisation Emerging, 2017).'), s: 'context', r: ['symptoms', 'symptoms-of', 'question', 'generative-conditions'] },
+        'question': { k: 'Between the levels', t: 'What is generating rivalrous dynamics?', b: q(DEEPER) + p('Previously written about in ' + ext('https://globalmaximum.substack.com/p/generators-of-generators', '<em>Solving the Generator Functions (of the Generator Functions) of Existential Risk</em>') + '.'), s: 'context', r: ['generator-functions', 'generative-conditions'] },
+        'bop': { k: 'Response', t: 'Balance of power theory', b: q('The orthodox realist response to this situation – balance of power theory – attempts to stabilise multi-polar dynamics and arrive at new <em>post-AGI civilisational equilibria</em>; in which such dynamics may continue, but through mechanism design the worst of their externalities will be mitigated against.'), s: 'intro', x: [['https://post-agi.org/', 'Post-AGI civilisational equilibria']], r: ['fct'] },
+        'fct': { k: 'Response', t: 'Fundamental conflict theory', b: q('Alternatively, in this article I propose addressing the underlying generative conditions of multi-polar dynamics. I call this ‘fundamental conflict theory’ (FCT). According to FCT, there are fundamental conditions from which conflict is generated and conflict is fundamental to the operational civilisation design which historically evolved from and artificially perpetuates these conditions.') + q(THESIS), s: 'intro', r: ['bop'] },
+        'world-a': { k: 'World A · scarcity and divergence · highest risk', t: 'Malthusian Clash of Civilisations', b: p('Resource and memetic competition.') + p('In World A both dynamics operate and reinforce each other, which makes it the most dangerous. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.'), r: ['scarcity', 'divergence', 'world-c', 'world-d'] },
+        'world-c': { k: 'World C · scarcity and convergence · reduced risk', t: 'Malthusian Monoculture', b: p('Resource competition only.') + p('Worlds C and D each remove one condition but not the other, so risk is reduced but not zero. Moving right from World A removes the divergence driver.'), r: ['scarcity', 'convergence', 'world-a', 'world-b', 'move-right'] },
+        'world-d': { k: 'World D · post-scarcity and divergence · reduced risk', t: 'Paretotopian Pluralism', b: p('Memetic competition only.') + p('Worlds C and D each remove one condition but not the other, so risk is reduced but not zero. Moving down from World A removes the scarcity driver.'), r: ['post-scarcity', 'divergence', 'world-a', 'world-b', 'move-down'] },
+        'world-b': { k: 'World B · post-scarcity and convergence · lowest risk', t: 'Paretotopian Convergence of Civilisations', b: p('Neither condition: superabundance and metamodernism.') + p('Only World B removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.'), r: ['post-scarcity', 'convergence', 'world-c', 'world-d'] },
+        'move-right': { k: 'Transition', t: 'Moving right', b: p('This transition removes the divergence driver: from World A to World C, and from World D to World B.'), r: ['divergence', 'convergence', 'world-c', 'world-b'] },
+        'move-down': { k: 'Transition', t: 'Moving down', b: p('This transition removes the scarcity driver: from World A to World D, and from World C to World B.'), r: ['scarcity', 'post-scarcity', 'world-d', 'world-b'] }
+      };
+
+      var HINT = '<p class="p-hint">Select any part of the diagram to read about it here.</p>';
+
+      [].forEach.call(document.querySelectorAll('.d-panel'), function (panel) {
+        var root = panel.parentNode.querySelector('.chain, .levels, table, .worlds');
+        var parts = [].slice.call(root.querySelectorAll('[data-part]'));
+        // the panel is never empty: until a part is chosen, the first part's
+        // material shows (the diagram is dimmed only for a part chosen)
+        var def = parts[0], hover = null, sel = def;
+
+        parts.forEach(function (el) {
+          el.tabIndex = 0;
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-pressed', 'false');
+        });
+
+        function cellsOf(el) {
+          // in a table: a row's heading takes its row, a column's its column
+          if (root.tagName !== 'TABLE') return [];
+          var tr = el.parentNode, out = [];
+          if (tr.parentNode.tagName === 'THEAD') {
+            [].forEach.call(root.tBodies[0].rows, function (row) { var c = row.cells[el.cellIndex]; if (c) out.push(c); });
+          } else {
+            [].forEach.call(tr.cells, function (c) { if (c !== el) out.push(c); });
+          }
+          return out;
+        }
+        function related(el) {
+          var keys = (C[el.dataset.part] || {}).r || [];
+          var out = parts.filter(function (o) { return o !== el && (keys.indexOf(o.dataset.part) > -1 || o.dataset.part === el.dataset.part); });
+          return out.concat(cellsOf(el).filter(function (c) { return c.hasAttribute('data-part'); }));
+        }
+        function rowLabel(el) {
+          var th = el.parentNode.querySelector('th');
+          return th ? th.textContent.trim() : '';
+        }
+        function colLabel(el) {
+          var head = root.tHead && root.tHead.rows[0].cells[el.cellIndex];
+          return head ? head.textContent.trim() : '';
+        }
+        function material(el) {
+          var key = el.dataset.part, c = C[key];
+          if (key === 'row') {
+            // a row of the responses: its answers side by side
+            c = { k: 'The two responses compared', t: el.textContent.trim(), b: [].slice.call(el.parentNode.cells, 1).map(function (td) { return p('<strong>' + colLabel(td) + ':</strong> ' + td.textContent.trim()); }).join(''), r: ['bop', 'fct'] };
+          }
+          if (!c) return HINT;
+          var h = '<p class="p-kind d-label">' + (el.dataset.kind || c.k) + '</p><h3 class="p-title">' + c.t + '</h3>';
+          if (el.hasAttribute('data-cell')) h += '<p class="p-cell"><span class="d-label">' + rowLabel(el) + '</span>' + el.textContent.trim() + '</p>';
+          h += c.b;
+          if (c.x) h += '<p class="p-links">Further reading: ' + c.x.map(function (l) { return ext(l[0], l[1]); }).join(' · ') + '</p>';
+          [c.s, c.l].forEach(function (s) {
+            if (s && SRC[s]) h += '<p class="p-source">' + SRC[s][0] + ' <a href="' + SRC[s][2] + '">' + SRC[s][1] + '</a></p>';
+          });
+          var seen = {}, links = (c.r || []).filter(function (k) {
+            if (seen[k] || k === key) return false;
+            seen[k] = 1;
+            return parts.some(function (o) { return o.dataset.part === k; });
+          });
+          // (the Worlds' panel goes without its connected parts)
+          if (links.length && !root.classList.contains('worlds')) h += '<div class="p-related"><span class="d-label">Connected</span>' + links.map(function (k) { return '<button type="button" data-go="' + k + '">' + C[k].t + '</button>'; }).join('') + '</div>';
+          return h;
+        }
+        function update() {
+          var on = hover || sel, rel = on ? related(on) : [];
+          var dim = !!hover || sel !== def;
+          root.classList.toggle('is-dim', dim);
+          parts.forEach(function (el) {
+            el.classList.toggle('is-on', el === on || (el === sel && !hover));
+            el.classList.toggle('is-rel', dim && rel.indexOf(el) > -1 && el !== on);
+            el.setAttribute('aria-pressed', el === sel ? 'true' : 'false');
+          });
+          // a world chosen lends the panel its own colours
+          var tone = (sel.className.match(/\bw-([abcd])\b/) || [])[1] || (root.classList.contains('worlds') ? 'n' : '');
+          if (tone) panel.dataset.tone = tone; else delete panel.dataset.tone;
+          // (the panel follows the selection alone: were it to follow the
+          // pointer, its changing height could move the diagram under it)
+          var html = material(sel);
+          if (panel.innerHTML !== html) panel.innerHTML = html;
+        }
+        function select(el) {
+          sel = sel === el ? def : el;
+          update();
+        }
+
+        parts.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { hover = el; update(); });
+          el.addEventListener('mouseleave', function () { if (hover === el) { hover = null; update(); } });
+          el.addEventListener('click', function () { select(el); });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el); }
+            else if (e.key === 'Escape') { sel = def; update(); }
+          });
+        });
+        panel.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-go]');
+          if (!b) return;
+          var to = parts.filter(function (o) { return o.dataset.part === b.dataset.go; })[0];
+          if (to) { sel = to; hover = null; update(); to.focus({ preventScroll: true }); }
+        });
+        update();
+      });
+    })();
+
+    // the worlds' colours: the site's or by risk, remembered
+    (function () {
+      // one switch: off, the worlds are coloured by risk; on, the site's
+      var btn = document.querySelector('.w-colours button');
+      var parts = document.querySelectorAll('.worlds, .w-text, #worlds .d-panel');
+      function set(mode) {
+        btn.setAttribute('aria-checked', mode === 'site' ? 'true' : 'false');
+        [].forEach.call(parts, function (el) { el.classList.toggle('risk', mode === 'risk'); });
+      }
+      // by risk unless the reader has chosen the site's colours
+      var saved = 'risk';
+      try { saved = localStorage.getItem('fct.worldsColour') === 'site' ? 'site' : 'risk'; } catch (e) {}
+      set(saved);
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('aria-checked') === 'true' ? 'risk' : 'site';
+        set(mode);
+        try { localStorage.setItem('fct.worldsColour', mode); } catch (e) {}
+      });
+    })();
+
+  </script>
+
+  <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
+
+  <script src="../assets/site.js?v=12bdf40a" data-base="../"></script>
+  <script src="../assets/tools.js?v=86932306"></script>
+</body>
+</html>
