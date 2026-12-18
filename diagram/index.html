@@ -125,35 +125,62 @@
       }
     }
 
-    /* the views: one at a time, chosen from the tabs */
+    /* the views: one at a time, chosen from a pill switch */
     .view-tabs {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px 28px;
+      width: fit-content;
       margin: 48px 0 0;
+      padding: 4px;
+      border: 1.5px solid var(--d-line);
+      border-radius: 999px;
       font-family: var(--mono-caps);
       font-size: 13px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
     .view-tabs button {
-      padding: 0 0 4px;
+      padding: 8px 18px;
       border: 0;
-      border-bottom: 1.5px solid transparent;
+      border-radius: 999px;
       background: none;
       color: var(--muted);
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
+      white-space: nowrap;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .view-tabs button:hover {
       color: var(--canvas-ink);
     }
+    .view-tabs button:focus-visible {
+      outline: 2px solid var(--d-accent);
+      outline-offset: 2px;
+    }
+    /* the side chosen: navy, or on the dark theme the gold */
     .view-tabs button[aria-selected="true"] {
-      color: var(--canvas-ink);
-      border-bottom-color: var(--d-accent);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    html[data-theme="dark"] .view-tabs button[aria-selected="true"] {
+      background: var(--d-accent);
+      color: #111;
+    }
+    @media (max-width: 480px) {
+      .view-tabs button {
+        padding: 8px 11px;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+      }
+    }
+    @media (max-width: 370px) {
+      .view-tabs button {
+        padding: 7px 6px;
+        font-size: 11px;
+        letter-spacing: 0.02em;
+      }
     }
 
     .d-view {
