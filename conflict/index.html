@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A typology of conflict theories: where each finds the source of conflict, between whom, and what it proposes.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=4" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=4">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=4">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=4">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('fct.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('fct.themeSystem') !== sys) { t = null; localStorage.removeItem('fct.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('fct.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // gold links (c): on by default
+      if (localStorage.getItem('fct.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): the cover’s navy by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('fct.bandColour') || 'purple';
+      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Conflict Theories — Fundamental Conflict Theory</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fundamental Conflict Theory">
+  <meta property="og:title" content="Conflict Theories — Fundamental Conflict Theory">
+  <meta property="og:description" content="A typology of conflict theories: where each finds the source of conflict, between whom, and what it proposes.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/fundamentalconflict.theory/conflict/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/fundamentalconflict.theory/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fundamental Conflict Theory: Generative Conditions of Multi-Polar Dynamics, by Max Ramsahoye">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=0cd01b6e" rel="stylesheet">
+  <style>
+    /* with no band, the corner controls and the top menu keep the page's
+       own colours whatever the band setting */
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+      --link-blue: #8b6f2d;
+    }
+
+    /* the diagrams' own colours: navy for the generative conditions, gold
+       for what follows from them, hairlines in the text's colour */
+    :root {
+      --d-line: rgba(0, 0, 0, 0.28);
+      --d-soft: rgba(29, 42, 58, 0.06);
+      --d-mid: rgba(29, 42, 58, 0.14);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #8b6f2d;
+    }
+    html[data-theme="dark"] {
+      --d-line: rgba(255, 255, 255, 0.3);
+      --d-soft: rgba(244, 238, 223, 0.05);
+      --d-mid: rgba(244, 238, 223, 0.11);
+      --d-deep: #1d2a3a;
+      --d-deep-ink: #f4eedf;
+      --d-accent: #f2c14e;
+    }
+
+    .diagram-top {
+      margin-bottom: 24px;
+    }
+
+    .diagram-desc {
+      max-width: 760px;
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    /* the site's name in the top-right corner */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: absolute;
+      z-index: 10;
+      top: 32px;
+      right: 40px;
+      left: auto;
+      bottom: auto;
+      margin: 0;
+      text-align: right;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 26px;
+        right: 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      .site-title,
+      body.footer-in-view .site-title {
+        top: 22px;
+      }
+    }
+
+    /* the typologies across the wide column, their prose as wide as the text */
+    .xc {
+      width: var(--wide-col);
+      margin: 0 0 0 calc((100% - var(--wide-col)) / 2);
+    }
+    /* the text column (the page's title and description, the prose, the
+       headings and the panels) centred on the page; the tables keep the
+       wide column, centred with it */
+    .diagram-top.wide-top {
+      width: auto;
+      margin-left: 0;
+    }
+    .xc :is(.xc-text, h3, .d-panel, .view-tabs) {
+      max-width: calc(760px - 48px);   /* the page's text column */
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* (the pill switch, unused here)
+       its left edge on the text's */
+    .xc .view-tabs {
+      display: flex;
+      width: fit-content;
+      max-width: none;
+      margin: 44px 0 0 max(0px, (100% - (760px - 48px)) / 2);
+      padding: 4px;
+      border: 1.5px solid var(--d-line);
+      border-radius: 999px;
+      font-family: var(--mono-caps);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .view-tabs button {
+      min-width: 64px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .view-tabs button:hover {
+      color: var(--canvas-ink);
+    }
+    .view-tabs button:focus-visible {
+      outline: 2px solid var(--d-accent);
+      outline-offset: 2px;
+    }
+    /* the side chosen: navy, or on the dark theme the gold */
+    .view-tabs button[aria-selected="true"] {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    html[data-theme="dark"] .view-tabs button[aria-selected="true"] {
+      background: var(--d-accent);
+      color: #111;
+    }
+    .xc-view[hidden] {
+      display: none;
+    }
+    .xc .xc-view > h3:first-child {
+      margin-top: 64px;
+    }
+    /* ---------- the typology and its prose ---------- */
+    .xc-text {
+      max-width: 760px;
+    }
+    .xc-text p {
+      margin: 0 0 18px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .xc-text ul {
+      margin: -6px 0 18px;
+      padding: 0 0 0 1.2em;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    /* the headings in the title's type, whatever the page's own headings */
+    html .xc h3 {
+      margin: 64px 0 18px;
+      font-family: var(--sans);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .xc-scroll {
+      margin: 64px 0 56px;
+      overflow-x: auto;
+    }
+    .typology.dense {
+      min-width: 720px;
+    }
+    .typology.dense th,
+    .typology.dense td {
+      font-size: 18px;
+    }
+    /* the column headings in title case, smaller */
+    html .typology.dense thead th {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .typology.dense tbody th {
+      font-size: 17px;
+    }
+    .typology.dense col.t-head { width: 15%; }
+    @media (max-width: 760px) {
+      .xc-text p,
+      .xc-text ul {
+        font-size: 18px;
+      }
+      .typology.dense th,
+      .typology.dense td {
+        font-size: 16px;
+      }
+      .typology.dense col.t-head { width: 18%; }
+    }
+
+    /* small capitals labels */
+    .d-label {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* the panel's heading and text, whatever the page's own headings */
+    html .xc .d-panel .p-title {
+      margin: 0 0 14px;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .d-panel ul {
+      margin: -4px 0 14px;
+      padding: 0 0 0 1.2em;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      html .xc .d-panel .p-title { font-size: 22px; }
+      .d-panel ul { font-size: 17px; }
+    }
+
+    /* ---------- every part of the tables can be hovered and selected;
+       its material shows in the panel below ---------- */
+    [data-part] {
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-part]:focus {
+      outline: none;
+    }
+    .is-dim [data-part]:not(.is-on):not(.is-rel) {
+      opacity: 0.32;
+    }
+    .typology :is(th, td)[data-part].is-on {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    .typology :is(th, td)[data-part].is-rel {
+      background: color-mix(in srgb, var(--d-accent) 7%, transparent);
+    }
+    /* on the light theme, a part without a fill of its own turns navy when
+       in view, as its panel does (the dark theme keeps the gold wash) */
+    html:not([data-theme="dark"]) .typology :is(th, td)[data-part].is-on {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
+    /* the cells set in a little, so that their highlight has room */
+    .xc .typology th,
+    .xc .typology td {
+      padding-left: 10px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-part] { transition: none; }
+    }
+
+    /* the panel below each diagram */
+    .d-panel {
+      max-width: 760px;
+      margin: 0 0 72px;
+      padding: 22px 24px 24px;
+      /* in the style of a part in view: the accent wash, the accent rule */
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+    }
+    .d-panel .p-hint {
+      margin: 0;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .d-panel .p-kind {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .d-panel .p-title {
+      margin: 0 0 14px;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .d-panel .p-cell {
+      margin: 0 0 16px;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .d-panel .p-cell .d-label {
+      margin-right: 10px;
+    }
+    .d-panel p {
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    .d-panel .p-quote {
+      margin: 0 0 16px;
+      padding: 0 0 0 20px;
+      border-left: 1.5px solid var(--d-line);
+    }
+    .d-panel .p-quote p {
+      margin: 0;
+      font-style: italic;
+    }
+    .d-panel .p-source,
+    .d-panel .p-links {
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .d-panel .p-source a,
+    .d-panel .p-links a {
+      color: inherit;
+    }
+    .d-panel .p-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+      margin: 20px 0 0;
+    }
+    .d-panel .p-related button {
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid var(--d-accent);
+      background: none;
+      color: var(--canvas-ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .d-panel .p-related button:hover {
+      color: var(--d-accent);
+    }
+    @media (max-width: 760px) {
+      .d-panel .p-title { font-size: 22px; }
+      .d-panel p { font-size: 17px; }
+    }
+
+    /* ---------- the typologies: tables ---------- */
+    .typology {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .typology caption {
+      caption-side: bottom;
+      padding-top: 24px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .typology th,
+    .typology td {
+      padding: 20px 20px 20px 0;
+      border-bottom: 1px solid var(--d-line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .typology thead th {
+      padding-top: 20px;   /* as the other cells, for space above the headings */
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--canvas-ink);
+      font-family: var(--mono-caps);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .typology tbody th {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .typology tbody th small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0;
+    }
+    .typology .t-fct {
+      background: var(--d-soft);
+      padding-left: 20px;
+    }
+    .typology thead .t-fct {
+      background: none;
+      color: var(--d-accent);
+    }
+    .typology col.t-head { width: 22%; }
+    @media (max-width: 760px) {
+      .typology th,
+      .typology td {
+        padding: 14px 12px 14px 0;
+        font-size: 17px;
+      }
+      .typology thead th {
+        padding-top: 14px;
+        padding-bottom: 10px;
+      }
+      .typology tbody th {
+        font-size: 16px;
+      }
+      .typology tbody th small {
+        font-size: 15px;
+      }
+      .typology .t-fct {
+        padding-left: 12px;
+      }
+      .typology col.t-head { width: 28%; }
+    }
+    /* ---------- the panel's colours, the same on every page: a part
+       with a fill of its own lends the panel that fill (navy, mid, soft;
+       by risk on the Worlds); any other part gives the panel navy, or on
+       the dark theme the panel's own gold wash ---------- */
+    .d-panel[data-tone] {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: color-mix(in srgb, var(--d-deep-ink) 72%, transparent);
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--d-deep-ink);
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) .p-quote {
+      border-color: rgba(244, 238, 223, 0.35);
+    }
+    html .d-panel:is([data-tone="b"], [data-tone="c"]) {
+      background: var(--d-mid);
+    }
+    html .d-panel[data-tone="s"] {
+      background: var(--d-soft);
+    }
+    html .d-panel[data-tone="d"] {
+      background: var(--d-soft);
+      outline: 1.5px dashed var(--d-accent);
+      outline-offset: -1.5px;
+    }
+    /* by risk (the Worlds): red, amber, green, as the matrix */
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) {
+      color: var(--canvas-ink);
+      outline: 0;
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) .p-quote {
+      border-color: var(--d-line);
+    }
+    html .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
+    html .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
+    html .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
+    /* on the dark theme, a part without a fill keeps the panel's gold wash */
+    html[data-theme="dark"] .d-panel[data-tone="n"] {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] .p-quote {
+      border-color: var(--d-line);
+    }
+  </style>
+</head>
+<body class="no-band">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+
+  <main class="page-main">
+    <div class="diagram-top wide-top">
+    <h1 class="page-title"><a class="heading-link title-top" href="#">Conflict Theories</a></h1>
+    <p class="diagram-desc">A typology of conflict theories: where each finds the source of conflict, between whom, and what it proposes.</p>
+    </div>
+
+    <div class="xc">
+      <div class="xc-text" data-about="intro">
+        <p><strong>Conflict theories</strong> explain where conflict comes from. They differ in where they find its source &ndash; inequality, competition for resources, strategy, identity, the structure of the international system &ndash; and so in what they propose doing about it.</p>
+        <p>Fundamental conflict theory places the source one level deeper: in the conditions that generate rival actors at all. The theories are set out below, oldest first.</p>
+      </div>
+      <div class="xc-scroll">
+        <table class="typology dense">
+          <colgroup><col class="t-head"><col><col><col><col></colgroup>
+          <thead>
+            <tr><th scope="col" data-part="intro">Theory</th><th scope="col" data-part="col">Thinkers</th><th scope="col" data-part="col">Source of Conflict</th><th scope="col" data-part="col">Between</th><th scope="col" data-part="col">Response</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-part="conflict-theory">Conflict theory</th><td data-part="conflict-theory" data-cell>Karl Marx and Friedrich Engels (1848); Max Weber, Lewis Coser (1956), Ralf Dahrendorf (1959), Randall Collins (1975)</td><td data-part="conflict-theory" data-cell>Unequal power and resources: those who hold them against those who don&rsquo;t</td><td data-part="conflict-theory" data-cell>Classes and other groups within a society</td><td data-part="conflict-theory" data-cell>Structural change: redistribution, reform or revolution</td></tr>
+            <tr><th scope="row" data-part="realistic">Realistic conflict theory</th><td data-part="realistic" data-cell>Muzafer Sherif, the Robbers Cave experiment (1954); Donald Campbell (1965)</td><td data-part="realistic" data-cell>Competition between groups for scarce resources</td><td data-part="realistic" data-cell>In-groups and out-groups</td><td data-part="realistic" data-cell>Superordinate goals that only cooperation can reach</td></tr>
+            <tr><th scope="row" data-part="strategic">Strategic theory of conflict</th><td data-part="strategic" data-cell>Thomas Schelling, <em>The Strategy of Conflict</em> (1960); Kenneth Boulding, <em>Conflict and Defense</em> (1962)</td><td data-part="strategic" data-cell>Interdependent actors whose interests partly oppose</td><td data-part="strategic" data-cell>Rational actors, above all states</td><td data-part="strategic" data-cell>Bargaining, deterrence and credible commitment</td></tr>
+            <tr><th scope="row" data-part="peace-studies">Peace and conflict studies</th><td data-part="peace-studies" data-cell>Johan Galtung (from 1969)</td><td data-part="peace-studies" data-cell>A contradiction of goals, sustained by attitudes and behaviour, and violence built into social structures</td><td data-part="peace-studies" data-cell>The parties to a conflict, and the structures they live within</td><td data-part="peace-studies" data-cell>Transforming the contradiction itself, not only ending the violence</td></tr>
+            <tr><th scope="row" data-part="social-identity">Social identity theory</th><td data-part="social-identity" data-cell>Henri Tajfel and John Turner (1979)</td><td data-part="social-identity" data-cell>Group identity itself: favouring the in-group, even with nothing to compete over</td><td data-part="social-identity" data-cell>Groups defined by identity</td><td data-part="social-identity" data-cell>A shared, higher-level identity, or identities that cut across groups</td></tr>
+            <tr><th scope="row" data-part="realism">Structural realism</th><td data-part="realism" data-cell>Kenneth Waltz, <em>Theory of International Politics</em> (1979)</td><td data-part="realism" data-cell>Anarchy: with no authority above states, each must see to its own security</td><td data-part="realism" data-cell>States in the international system</td><td data-part="realism" data-cell>The balance of power</td></tr>
+            <tr><th scope="row" data-part="conflict-mistake">Conflict theory (vs mistake theory)</th><td data-part="conflict-mistake" data-cell>Scott Alexander (2018)</td><td data-part="conflict-mistake" data-cell>Opposed interests, not errors: politics as a struggle between sides</td><td data-part="conflict-mistake" data-cell>Interest groups: the powerful and the rest</td><td data-part="conflict-mistake" data-cell>Winning power for one&rsquo;s side</td></tr>
+            <tr><th scope="row" data-part="fct">Fundamental conflict theory</th><td data-part="fct" data-cell>Max Ramsahoye (2027)</td><td data-part="fct" data-cell>The generative conditions: material scarcity and cultural divergence</td><td data-part="fct" data-cell>Civilisation&rsquo;s rival units, over matter and over minds</td><td data-part="fct" data-cell>Exit the conditions: post-scarcity and cultural convergence</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-panel" aria-live="polite"></div>
+      <div class="xc-text">
+        <p data-about="conflict-theory"><strong>Conflict theory:</strong> society as a contest over power and resources. Marx and Engels saw history as a struggle between classes; Weber widened the stakes to status and party, and later sociologists &ndash; Coser, Dahrendorf, Collins &ndash; made conflict a general feature of social life. On this view, order reflects the interests of whoever holds power, and change comes when that hold is contested.</p>
+        <p data-about="realistic"><strong>Realistic conflict theory:</strong> hostility between groups arises from real competition for scarce resources. In Sherif&rsquo;s Robbers Cave experiment, boys at a summer camp were split into two groups and set to compete for prizes, and they quickly turned hostile. The hostility eased only when both groups had to work together towards goals neither could reach alone. Donald Campbell gave the theory its name in 1965.</p>
+        <p data-about="strategic"><strong>Strategic theory of conflict:</strong> conflict as a bargaining situation between rational actors whose interests partly oppose and partly coincide. Schelling and Boulding used game theory to study threats, deterrence and commitment, most pressingly between nuclear powers. The aim is not to end conflict but to conduct it without catastrophe.</p>
+        <p data-about="peace-studies"><strong>Peace and conflict studies:</strong> Johan Galtung analysed conflict as a contradiction of goals, sustained by hostile attitudes and violent behaviour. He also named <em>structural violence</em>: harm built into social arrangements, such as poverty and exclusion, with no single actor to blame. On this view, lasting peace means transforming the contradiction, not only stopping the fighting.</p>
+        <p data-about="social-identity"><strong>Social identity theory:</strong> people take part of their sense of self from the groups they belong to, and so favour their own group over others. Tajfel&rsquo;s minimal-group experiments showed that this favouritism appears even when groups are arbitrary and there is nothing to compete over. Here conflict comes from identity itself, not only from scarce resources.</p>
+        <p data-about="realism"><strong>Structural realism:</strong> in international relations, conflict follows from the structure of the system. With no authority above states, each must provide for its own security, and one state&rsquo;s security is another&rsquo;s threat. Waltz held that peace, where it holds, is kept by the balance of power: the orthodox response that the Theories diagram sets beside fundamental conflict theory.</p>
+        <p data-about="conflict-mistake"><strong>Conflict theory (vs mistake theory):</strong> Scott Alexander&rsquo;s distinction between two ways of seeing politics. Mistake theorists treat social problems as errors, to be fixed by better analysis and debate. Conflict theorists treat them as the result of opposed interests, to be settled by power.</p>
+        <p data-about="fct"><strong>Fundamental conflict theory:</strong> looks beneath the other theories for what generates conflict in the first place. It locates the source in two generative conditions, material scarcity and cultural divergence, which divide civilisation into rival units competing over matter and over minds. Where other theories manage conflict or contest its stakes, FCT proposes to exit the conditions themselves, through post-scarcity and cultural convergence.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // every part of the table: hover to bring it, its row or its
+    // column forward; select it (click, tap, Enter) to read its material
+    // below, drawn from the text of the page itself
+    (function () {
+      var HINT = '<p class="p-hint">Select any part of the table to read about it here.</p>';
+      [].forEach.call(document.querySelectorAll('.d-panel'), function (panel) {
+        var root = panel.previousElementSibling.querySelector('table');
+        var NAME = 'Conflict Theories';
+        var parts = [].slice.call(root.querySelectorAll('[data-part]'));
+        // the panel is never empty: until a part is chosen, the table's
+        // first row shows (the table is dimmed only for a part chosen)
+        var def = root.querySelector('tbody th[data-part]'), hover = null, sel = def;
+        parts.forEach(function (el) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', 'false'); });
+
+        function about(k) { var a = document.querySelector('[data-about="' + k + '"]'); return !a ? '' : a.tagName === 'P' ? a.outerHTML.replace(/ data-about="[^"]*"/, '') : a.innerHTML; }
+        function head(i) { return root.tHead.rows[0].cells[i].textContent.trim(); }
+        function rowName(tr) { return tr.cells[0].textContent.trim(); }
+        function related(el) {
+          var tr = el.parentNode, out = [];
+          if (tr.parentNode.tagName === 'THEAD') {
+            [].forEach.call(root.tBodies[0].rows, function (row) { out.push(row.cells[el.cellIndex]); });
+          } else {
+            [].forEach.call(tr.cells, function (c) { if (c !== el) out.push(c); });
+          }
+          return out;
+        }
+        function material(el) {
+          var key = el.dataset.part, tr = el.parentNode, h, rows = [].slice.call(root.tBodies[0].rows);
+          if (key === 'intro') {
+            h = '<p class="p-kind d-label">' + NAME + '</p><h3 class="p-title">The theories</h3>' + about('intro');
+          } else if (key === 'col') {
+            h = '<p class="p-kind d-label">' + NAME + ' · compared</p><h3 class="p-title">' + el.textContent.trim() + '</h3>' +
+              rows.map(function (row) { return '<p><strong>' + rowName(row) + ':</strong> ' + row.cells[el.cellIndex].textContent.trim() + '</p>'; }).join('');
+          } else {
+            h = '<p class="p-kind d-label">' + NAME + '</p><h3 class="p-title">' + rowName(tr) + '</h3>';
+            if (el.hasAttribute('data-cell')) h += '<p class="p-cell"><span class="d-label">' + head(el.cellIndex) + '</span>' + el.textContent.trim() + '</p>';
+            h += about(key);
+          }
+          var others = rows.filter(function (row) { return row.cells[0] !== el && row !== tr; });
+          return h;
+        }
+        function update() {
+          var on = hover || sel, rel = on ? related(on) : [];
+          var dim = !!hover || sel !== def;
+          root.classList.toggle('is-dim', dim);
+          parts.forEach(function (el) {
+            el.classList.toggle('is-on', el === on);
+            el.classList.toggle('is-rel', dim && rel.indexOf(el) > -1);
+            el.setAttribute('aria-pressed', el === sel ? 'true' : 'false');
+          });
+          // (the selection alone: were the panel to follow the pointer, its
+          // changing height could move the table under it)
+          var html = material(sel);
+          if (panel.innerHTML !== html) panel.innerHTML = html;
+          // the panel takes the colours of the part chosen (see the style)
+          panel.dataset.tone = 'n';
+        }
+        function select(el) { sel = sel === el ? def : el; update(); }
+        parts.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { hover = el; update(); });
+          el.addEventListener('mouseleave', function () { if (hover === el) { hover = null; update(); } });
+          el.addEventListener('click', function () { select(el); });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el); }
+            else if (e.key === 'Escape') { sel = def; update(); }
+          });
+        });
+        panel.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-go]');
+          if (!b) return;
+          var to = root.querySelector('tbody th[data-part="' + b.dataset.go + '"]');
+          if (to) { sel = to; hover = null; update(); to.focus({ preventScroll: true }); }
+        });
+        update();
+      });
+    })();
+
+  </script>
+
+  <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
+
+  <script src="../assets/site.js?v=12bdf40a" data-base="../"></script>
+  <script src="../assets/tools.js?v=1d8f154a"></script>
+</body>
+</html>
