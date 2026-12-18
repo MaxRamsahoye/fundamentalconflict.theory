@@ -129,10 +129,13 @@
        the page's name; on the right, the diagram chosen, its name the
        page's title */
     .dt-layout {
-      --dt-w: min(1360px, 100vw - 80px);   /* the menu near the left edge, under the back arrow */
+      /* the menu as far from the window's left edge as from the diagram,
+         under the back arrow, at every width */
+      --dt-gap: 40px;
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
-      column-gap: 64px;
+      grid-template-columns: 200px minmax(0, 1160px);
+      column-gap: var(--dt-gap);
+      --dt-w: calc(100vw - 2 * var(--dt-gap));
       width: var(--dt-w);
       margin-left: calc((100% - var(--dt-w)) / 2);
     }
