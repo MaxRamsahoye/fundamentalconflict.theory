@@ -137,10 +137,47 @@
       width: auto;
       margin-left: 0;
     }
-    .xc > :not(.xc-scroll) {
+    .xc :is(.xc-text, h3, .d-panel, .view-tabs) {
       max-width: calc(760px - 48px);   /* the page's text column */
       margin-left: auto;
       margin-right: auto;
+    }
+    /* the three typologies: one at a time, chosen from the tabs */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 40px;
+      margin-bottom: 0;
+      font-family: var(--mono-caps);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .view-tabs button {
+      padding: 0 0 4px;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .view-tabs button:hover {
+      color: var(--canvas-ink);
+    }
+    .view-tabs button[aria-selected="true"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--d-accent);
+    }
+    .xc-view[hidden] {
+      display: none;
+    }
+    .xc .xc-view > h3:first-child {
+      margin-top: 56px;
     }
     /* ---------- 5X, 5C and 5E: three typologies, each with its prose ---------- */
     .xc-text {
@@ -437,6 +474,13 @@
         <p>5X and 5C both arise from two generative conditions: material scarcity and cultural divergence. Under them, no civilisation can opt out without being overtaken, so the condition reproduces itself whatever any single actor intends.</p>
       </div>
 
+      <div class="view-tabs" role="tablist" aria-label="Typologies">
+        <button type="button" role="tab" id="tab-5x" aria-controls="5x" aria-selected="true">5X</button>
+        <button type="button" role="tab" id="tab-5c" aria-controls="5c" aria-selected="false">5C</button>
+        <button type="button" role="tab" id="tab-5e" aria-controls="5e" aria-selected="false">5E</button>
+      </div>
+
+      <section class="xc-view" id="5x" role="tabpanel" aria-labelledby="tab-5x">
       <h3>5X Civilisation</h3>
       <div class="xc-text" data-about="5x">
         <p><strong>5X Civilisation</strong> is a civilisation organised around the imperatives of the strategy-game genre: the four that games writer Alan Emrich named in 1993 &ndash; explore, expand, exploit, exterminate &ndash; and the empire they build. In games like <em>Civilization</em>, the rules permit no other strategy. A player who stops exploring is out-expanded, one who stops expanding is out-produced, and one who stops producing is eliminated. The game ends only in empire.</p>
@@ -466,6 +510,9 @@
         <p data-about="empire"><strong>Empire:</strong> rule the whole map. In the game, this is the domination victory: one civilisation holds every city, and the game ends. In history, it means universal empire and the bid for hegemony over every resource and route, and also a single orthodoxy of faith, language or ideology. Empire is the end the other four Xs serve. Once nothing outside remains to explore, expand into, exploit or exterminate, the imperatives turn inward, to holding the whole.</p>
       </div>
 
+      </section>
+
+      <section class="xc-view" id="5c" role="tabpanel" aria-labelledby="tab-5c" hidden>
       <h3>5C Civilisation</h3>
       <div class="xc-text" data-about="5c">
         <p><strong>5C Civilisation</strong> is the same condition seen through five dynamics: competition, conflict, control, conversion and completion. The first four form a cycle, because conversion enlarges the victor&rsquo;s base and raises the stakes of the next round of competition. Completion is where the cycle ends: a single winner, with no rival left to compete with.</p>
@@ -494,6 +541,9 @@
         <p data-about="conversion"><strong>Conversion:</strong> remaking the other in your own image. Over matter, this means turning commons into property, nature into capital and people into labour: C&eacute;saire&rsquo;s <em>thingification</em>. Over mind, it means proselytism, assimilation and ideological recruitment. Conversion makes control last, because the converted maintain the system themselves. It is also extermination&rsquo;s memetic form: the other survives, but no longer <em>as other</em>.</p>
         <p data-about="completion"><strong>Completion:</strong> the cycle closing on a single winner. Over matter, this means one owner of all resources, markets and means of production, with no outside left to enclose; over mind, one worldview, with no other left to convert. Completion is what the cycle tends towards. It ends competition, but only by ending plurality, and with it any chance of correction.</p>
       </div>
+      </section>
+
+      <section class="xc-view" id="5e" role="tabpanel" aria-labelledby="tab-5e" hidden>
       <h3>5E Civilisation</h3>
       <div class="xc-text" data-about="5e">
         <p><strong>5E Civilisation</strong> is the same condition seen through five dimensions of mind. It draws on 5E cognition, which holds that the mind is embodied, embedded, enacted, extended and ecological. Where 5X and 5C describe what civilisations do, 5E describes the minds that do it, and how the condition takes hold in them.</p>
@@ -522,6 +572,7 @@
         <p data-about="extended"><strong>Extended:</strong> the mind reaches beyond the skull into tools, writing, media and other minds. A notebook can hold a memory as well as a brain can. For a civilisation, this means infrastructure, media and AI become part of how it thinks. The contest over minds is also a contest over the tools minds think with.</p>
         <p data-about="ecological"><strong>Ecological:</strong> the mind is one part of a wider system of relations, not a sovereign centre. It is coupled to its environment and to other minds, and can&rsquo;t be understood apart from them. For a civilisation, this means every actor is coupled to the biosphere and to every other actor. Rivalry runs through the same system that sustains each rival.</p>
       </div>
+      </section>
     </div>
   </main>
 
@@ -602,11 +653,40 @@
         update();
       });
     })();
+
+    // the tabs: one typology at a time, kept in the address (#5c, #5e)
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
+      function show(id, push) {
+        var tab = document.getElementById('tab-' + id) || tabs[0];
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (push) history.replaceState(null, '', tab === tabs[0] ? location.pathname + location.search : '#' + tab.getAttribute('aria-controls'));
+        return tab;
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('aria-controls'), true); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var next = tabs[(i + d + tabs.length) % tabs.length];
+          show(next.getAttribute('aria-controls'), true).focus();
+        });
+      });
+      function fromHash() { show(location.hash.slice(1), false); }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
   </script>
 
   <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
 
   <script src="../assets/site.js?v=12bdf40a" data-base="../"></script>
-  <script src="../assets/tools.js?v=eb94c93a"></script>
+  <script src="../assets/tools.js?v=fbb0d968"></script>
 </body>
 </html>
