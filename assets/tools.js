@@ -72,7 +72,7 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', ''], ['Diagrams', 'diagram/'], ['4-Worlds', 'worlds/'], ['5X Civilisation', 'civilisation/'], ['Conflict Theories', 'conflict/']];
+    var pages = [['Article', ''], ['Diagrams', 'diagram/'], ['Four Worlds', 'worlds/'], ['5X Civilisation', 'civilisation/'], ['Conflict Theories', 'conflict/']];
     var sectionOf = {};
     var nav = document.createElement('nav');
     nav.className = 'top-nav';
