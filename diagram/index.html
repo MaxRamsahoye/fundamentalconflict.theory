@@ -555,6 +555,64 @@
       }
     }
 
+    /* the worlds' colours: the site's (by depth) or by risk (red, amber, green) */
+    .w-colours {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: -16px 0 40px;
+    }
+    .w-colours > span {
+      padding-bottom: 4.5px;
+    }
+    .w-colours button {
+      padding: 0 0 3px;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .w-colours button:hover {
+      color: var(--canvas-ink);
+    }
+    .w-colours button[aria-pressed="true"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--d-accent);
+    }
+    :root {
+      --risk-high: #b23a26;
+      --risk-high-bg: #f7e1dc;
+      --risk-mid: #94650c;
+      --risk-mid-bg: #f6ebd3;
+      --risk-low: #2c7a47;
+      --risk-low-bg: #dff0e4;
+    }
+    html[data-theme="dark"] {
+      --risk-high: #e8604c;
+      --risk-high-bg: #321e1e;
+      --risk-mid: #e8b04b;
+      --risk-mid-bg: #332a1c;
+      --risk-low: #5bb878;
+      --risk-low-bg: #1b2b23;
+    }
+    .worlds.risk .w-cell {
+      border: 1px solid var(--d-line);
+      color: var(--canvas-ink);
+    }
+    .worlds.risk .w-a { background: var(--risk-high-bg); }
+    .worlds.risk :is(.w-b, .w-c) { background: var(--risk-mid-bg); }
+    .worlds.risk .w-d { background: var(--risk-low-bg); }
+    .worlds.risk .w-a :is(.w-letter, .w-risk) { color: var(--risk-high); }
+    .worlds.risk :is(.w-b, .w-c) :is(.w-letter, .w-risk) { color: var(--risk-mid); }
+    .worlds.risk .w-d :is(.w-letter, .w-risk) { color: var(--risk-low); }
+    .w-text.risk .w-ref-a { color: var(--risk-high); }
+    .w-text.risk .w-ref-bc { color: var(--risk-mid); }
+    .w-text.risk .w-ref-d { color: var(--risk-low); }
+
     /* ---------- the typologies: tables ---------- */
     .typology {
       width: 100%;
@@ -762,6 +820,11 @@
     <section class="d-view" id="worlds" role="tabpanel" aria-labelledby="tab-worlds" hidden>
       <h2>Four Possible World-Conditions</h2>
       <p class="view-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
+      <div class="w-colours d-label" role="group" aria-label="Colours">
+        <span>Colours</span>
+        <button type="button" data-colours="site" aria-pressed="true">Site</button>
+        <button type="button" data-colours="risk" aria-pressed="false">Risk</button>
+      </div>
       <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; B, Malthusian Monoculture, reduced risk; C, Paretotopian Pluralism, reduced risk; D, Paretotopian Convergence of Civilisations, lowest risk">
         <span aria-hidden="true"></span>
         <p class="w-col d-label">Cultural divergence</p>
@@ -803,14 +866,33 @@
       <div class="w-text">
         <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
         <p>Each condition carries its own dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
-        <p>In World A both dynamics operate and reinforce each other, which makes it the most dangerous. Worlds B and C each remove one condition but not the other, so risk is reduced but not zero.</p>
-        <p>Only World D removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
+        <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds B and C</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
+        <p>Only <span class="w-ref-d">World D</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
       </div>
     </section>
   </main>
 
 
   <script>
+    // the worlds' colours: the site's or by risk, remembered
+    (function () {
+      var btns = [].slice.call(document.querySelectorAll('.w-colours button'));
+      var parts = document.querySelectorAll('.worlds, .w-text');
+      function set(mode) {
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.colours === mode ? 'true' : 'false'); });
+        [].forEach.call(parts, function (el) { el.classList.toggle('risk', mode === 'risk'); });
+      }
+      var saved = 'site';
+      try { saved = localStorage.getItem('fct.worldColours') === 'risk' ? 'risk' : 'site'; } catch (e) {}
+      set(saved);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          set(b.dataset.colours);
+          try { localStorage.setItem('fct.worldColours', b.dataset.colours); } catch (e) {}
+        });
+      });
+    })();
+
     // the tabs: one view at a time, kept in the address (#levels, …)
     (function () {
       var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
