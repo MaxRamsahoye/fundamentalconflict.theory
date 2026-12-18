@@ -710,6 +710,21 @@
     }
     /* (a part not a world: navy, as World A in the site's colours, by
        either colouring) */
+    /* (on the dark theme, a part not a world keeps the panel's own gold wash) */
+    html[data-theme="dark"] #worlds .d-panel[data-tone="n"] {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] #worlds .d-panel[data-tone="n"] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    html[data-theme="dark"] #worlds .d-panel[data-tone="n"] :is(.p-title, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] #worlds .d-panel[data-tone="n"] .p-quote {
+      border-color: var(--d-line);
+    }
     #worlds .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
     #worlds .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
     #worlds .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
