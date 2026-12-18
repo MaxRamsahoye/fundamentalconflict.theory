@@ -579,33 +579,53 @@
       }
     }
 
-    /* the worlds' colours: the site's (by depth) or by risk (red, amber, green) */
+    /* the worlds' colours: the site's (by depth) or, with the button
+       pressed, by risk (red, amber, green) */
     .w-colours {
       display: flex;
-      align-items: center;
-      gap: 18px;
       margin: -16px 0 40px;
     }
-    .w-colours > span {
-      padding-bottom: 4.5px;
-    }
     .w-colours button {
-      padding: 0 0 3px;
-      border: 0;
-      border-bottom: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--d-line);
+      border-radius: 2px;
       background: none;
       color: var(--muted);
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
       cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .w-colours button:hover {
+    /* three dots: the risk scale the button turns on */
+    .w-colours button i {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .w-colours button i::before,
+    .w-colours button i::after,
+    .w-colours button i b {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--risk-high);
+    }
+    .w-colours button i b { background: var(--risk-mid); }
+    .w-colours button i::after { background: var(--risk-low); }
+    .w-colours button:hover,
+    .w-colours button:focus-visible {
       color: var(--canvas-ink);
+      border-color: var(--canvas-ink);
+      outline: none;
     }
     .w-colours button[aria-pressed="true"] {
       color: var(--canvas-ink);
-      border-bottom-color: var(--d-accent);
+      border-color: var(--d-accent);
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
     }
     :root {
       --risk-high: #b23a26;
@@ -636,6 +656,50 @@
     .w-text.risk .w-ref-a { color: var(--risk-high); }
     .w-text.risk .w-ref-bc { color: var(--risk-mid); }
     .w-text.risk .w-ref-d { color: var(--risk-low); }
+
+    /* the Worlds' panel, with a world chosen, takes that world's colours */
+    #worlds .d-panel[data-tone] {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #worlds .d-panel[data-tone="a"] {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
+    #worlds .d-panel[data-tone="a"] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: color-mix(in srgb, var(--d-deep-ink) 72%, transparent);
+    }
+    #worlds .d-panel[data-tone="a"] :is(.p-title, .p-related button:hover, a) {
+      color: var(--d-deep-ink);
+    }
+    #worlds .d-panel[data-tone="a"] .p-quote {
+      border-color: rgba(244, 238, 223, 0.35);
+    }
+    #worlds .d-panel:is([data-tone="b"], [data-tone="c"]) {
+      background: var(--d-mid);
+    }
+    #worlds .d-panel[data-tone="d"] {
+      background: var(--d-soft);
+      outline: 1.5px dashed var(--d-accent);
+      outline-offset: -1.5px;
+    }
+    /* by risk: red, amber, green, as the matrix */
+    #worlds .d-panel.risk[data-tone] {
+      color: var(--canvas-ink);
+      outline: 0;
+    }
+    #worlds .d-panel.risk[data-tone] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    #worlds .d-panel.risk[data-tone] :is(.p-title, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    #worlds .d-panel.risk[data-tone] .p-quote {
+      border-color: var(--d-line);
+    }
+    #worlds .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
+    #worlds .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
+    #worlds .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
 
     /* ---------- every part of a diagram can be hovered and selected;
        its material shows in the panel below ---------- */
@@ -995,10 +1059,8 @@
     <section class="d-view" id="worlds" role="tabpanel" aria-labelledby="tab-worlds" hidden>
       <h2>Four Possible World-Conditions</h2>
       <p class="view-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
-      <div class="w-colours d-label" role="group" aria-label="Colours">
-        <span>Colours</span>
-        <button type="button" data-colours="site" aria-pressed="true">Site</button>
-        <button type="button" data-colours="risk" aria-pressed="false">Risk</button>
+      <div class="w-colours d-label">
+        <button type="button" aria-pressed="false"><i aria-hidden="true"><b></b></i>Colour by risk</button>
       </div>
       <div class="worlds" role="figure" aria-label="Scarcity or post-scarcity crossed with cultural divergence or convergence: A, Malthusian Clash of Civilisations, highest risk; C, Malthusian Monoculture, reduced risk; D, Paretotopian Pluralism, reduced risk; B, Paretotopian Convergence of Civilisations, lowest risk">
         <span aria-hidden="true"></span>
@@ -1182,6 +1244,9 @@
             el.classList.toggle('is-rel', dim && rel.indexOf(el) > -1 && el !== on);
             el.setAttribute('aria-pressed', el === sel ? 'true' : 'false');
           });
+          // a world chosen lends the panel its own colours
+          var tone = (sel.className.match(/\bw-([abcd])\b/) || [])[1];
+          if (tone) panel.dataset.tone = tone; else delete panel.dataset.tone;
           // (the panel follows the selection alone: were it to follow the
           // pointer, its changing height could move the diagram under it)
           var html = material(sel);
@@ -1213,20 +1278,20 @@
 
     // the worlds' colours: the site's or by risk, remembered
     (function () {
-      var btns = [].slice.call(document.querySelectorAll('.w-colours button'));
-      var parts = document.querySelectorAll('.worlds, .w-text');
+      // one button: pressed, the worlds are coloured by risk
+      var btn = document.querySelector('.w-colours button');
+      var parts = document.querySelectorAll('.worlds, .w-text, #worlds .d-panel');
       function set(mode) {
-        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.colours === mode ? 'true' : 'false'); });
+        btn.setAttribute('aria-pressed', mode === 'risk' ? 'true' : 'false');
         [].forEach.call(parts, function (el) { el.classList.toggle('risk', mode === 'risk'); });
       }
       var saved = 'site';
       try { saved = localStorage.getItem('fct.worldColours') === 'risk' ? 'risk' : 'site'; } catch (e) {}
       set(saved);
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          set(b.dataset.colours);
-          try { localStorage.setItem('fct.worldColours', b.dataset.colours); } catch (e) {}
-        });
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('aria-pressed') === 'true' ? 'site' : 'risk';
+        set(mode);
+        try { localStorage.setItem('fct.worldColours', mode); } catch (e) {}
       });
     })();
 
