@@ -632,6 +632,64 @@
     .w-text.risk .w-ref-bc { color: var(--risk-mid); }
     .w-text.risk .w-ref-d { color: var(--risk-low); }
 
+    /* ---------- 4X and 4C: two typologies, each with its prose ---------- */
+    .xc-text {
+      max-width: 760px;
+    }
+    .xc-text p {
+      margin: 0 0 18px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .xc-text ul {
+      margin: -6px 0 18px;
+      padding: 0 0 0 1.2em;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .d-view h3 {
+      margin: 64px 0 16px;
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    html.serif-headings .d-view h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 26px;
+    }
+    #civilisation > .view-desc {
+      margin-bottom: 18px;
+    }
+    .xc-scroll {
+      margin: 32px 0 40px;
+      overflow-x: auto;
+    }
+    .typology.dense {
+      min-width: 720px;
+    }
+    .typology.dense th,
+    .typology.dense td {
+      font-size: 18px;
+    }
+    .typology.dense tbody th {
+      font-size: 17px;
+    }
+    .typology.dense col.t-head { width: 15%; }
+    @media (max-width: 760px) {
+      .xc-text p,
+      .xc-text ul {
+        font-size: 18px;
+      }
+      .typology.dense th,
+      .typology.dense td {
+        font-size: 16px;
+      }
+      .typology.dense col.t-head { width: 18%; }
+    }
+
     /* ---------- the typologies: tables ---------- */
     .typology {
       width: 100%;
@@ -727,6 +785,7 @@
       <button type="button" role="tab" id="tab-domains" aria-controls="domains" aria-selected="false">The Domains</button>
       <button type="button" role="tab" id="tab-responses" aria-controls="responses" aria-selected="false">The Responses</button>
       <button type="button" role="tab" id="tab-worlds" aria-controls="worlds" aria-selected="false">The Worlds</button>
+      <button type="button" role="tab" id="tab-civilisation" aria-controls="civilisation" aria-selected="false">4X &amp; 4C</button>
     </div>
     </div>
 
@@ -887,6 +946,85 @@
         <p>Each condition carries its own dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
         <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
         <p>Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
+      </div>
+    </section>
+    <section class="d-view" id="civilisation" role="tabpanel" aria-labelledby="tab-civilisation" hidden>
+      <h2>4X and 4C Civilisation</h2>
+      <p class="view-desc">4X and 4C are two lenses on the same civilisational condition. 4X sees it through the four imperatives of strategy games; 4C sees it through four dynamics of rivalry. Both apply over matter and mind alike, and to individual actors and the system as a whole.</p>
+      <div class="xc-text">
+        <p>Both arise from two generative conditions: material scarcity and cultural divergence. Under them, no civilisation can opt out without being overtaken, so the condition reproduces itself whatever any single actor intends.</p>
+      </div>
+
+      <h3>4X Civilisation</h3>
+      <div class="xc-text">
+        <p><strong>4X Civilisation</strong> is a civilisation organised around the four imperatives of the strategy-game genre that games writer Alan Emrich named in 1993: explore, expand, exploit, exterminate. In games like <em>Civilization</em>, the rules permit no other strategy. A player who stops exploring is out-expanded, one who stops expanding is out-produced, and one who stops producing is eliminated.</p>
+        <p>Each X operates over matter and mind alike: territory and resources, but also attention, belief and culture.</p>
+      </div>
+      <div class="xc-scroll">
+        <table class="typology dense">
+          <colgroup><col class="t-head"><col><col><col><col></colgroup>
+          <thead>
+            <tr><th scope="col">X</th><th scope="col">In the game</th><th scope="col">Over matter</th><th scope="col">Over mind</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">eXplore</th><td>Lifting the fog of war to find land, resources and rivals</td><td>Voyages of discovery, prospecting, mapping</td><td>Surveying audiences and belief systems for openings</td><td>Surveys the unknown for what can be used; to explore is to see the world as what it could become for you</td></tr>
+            <tr><th scope="row">eXpand</th><td>Founding cities and pushing borders outward</td><td>Settling, annexing, building infrastructure</td><td>Spreading a faith, language or ideology into new populations</td><td>Turns potential into held territory; growth becomes something you must keep doing just to stay where you are</td></tr>
+            <tr><th scope="row">eXploit</th><td>Working tiles, harvesting resources, maximising yields</td><td>Mining, farming, taxing, putting people to labour</td><td>Harvesting attention, loyalty and belief</td><td>Turns territory into power, which funds the next round of exploring and expanding</td></tr>
+            <tr><th scope="row">eXterminate</th><td>Destroying competing civilisations, winning by conquest</td><td>War, displacement, genocide</td><td>Erasing languages, faiths and cultures</td><td>The 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="xc-text">
+        <p><strong>eXplore:</strong> survey the unknown for what can be used. In the game, this means lifting the fog of war to find land, resources and rivals. In history, it means voyages of discovery, prospecting and mapping, and also surveying audiences and belief systems for openings. Exploration is never neutral: to explore is to see the world as what it could become for you.</p>
+        <p><strong>eXpand:</strong> occupy what exploration has found. In the game, you found cities and push out borders. In history, you settle, annex and build infrastructure, or spread a faith, a language or an ideology into new populations. Expansion turns potential into held territory, and growth becomes something you must keep doing just to stay where you are.</p>
+        <p><strong>eXploit:</strong> extract value from what you hold. In the game, you work the tiles, harvest the resources and maximise yields. In history, you mine, farm, tax and put people to labour, and harvest attention, loyalty and belief. Exploitation turns territory into power, and that power funds the next round of exploring and expanding.</p>
+        <p><strong>eXterminate:</strong> eliminate the rivals who block the other three. In the game, you destroy competing civilisations and win by conquest. In history, this means war, displacement and genocide, and also the erasure of languages, faiths and cultures. Extermination is the 4X logic at its limit: once all space is claimed, growth can only come at another&rsquo;s expense.</p>
+      </div>
+
+      <h3>4C Civilisation</h3>
+      <div class="xc-text">
+        <p><strong>4C Civilisation</strong> is the same condition seen through four dynamics: competition, conflict, control and conversion. Its four Cs form a cycle, because conversion enlarges the victor&rsquo;s base and raises the stakes of the next round of competition.</p>
+        <p>Each C operates over both matter and mind.</p>
+      </div>
+      <div class="xc-scroll">
+        <table class="typology dense">
+          <colgroup><col class="t-head"><col><col><col></colgroup>
+          <thead>
+            <tr><th scope="col">C</th><th scope="col">Over matter</th><th scope="col">Over mind</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Competition</th><td>The race for resources, markets, territory and technology</td><td>The race for attention, belief, loyalty and influence</td><td>The base state: not yet hostile, already zero-sum</td></tr>
+            <tr><th scope="row">Conflict</th><td>Resource wars, trade wars, sanctions, sabotage</td><td>Culture wars, holy wars, ideological and information warfare</td><td>Starts when outperforming a rival stops working</td></tr>
+            <tr><th scope="row">Control</th><td>Monopoly, enclosure, chokepoints, ownership of the means of production</td><td>Censorship, propaganda, ownership of the channels of meaning</td><td>Turns one victory into a lasting position</td></tr>
+            <tr><th scope="row">Conversion</th><td>Commons into property, nature into capital, people into labour</td><td>Proselytism, assimilation, ideological recruitment</td><td>Makes control last; the converted maintain the system themselves</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="xc-text">
+        <p><strong>Competition:</strong> rivalry over the same matter or the same minds.</p>
+        <ul>
+          <li><em>Over matter:</em> the race for resources, markets, territory and technology.</li>
+          <li><em>Over mind:</em> the race for attention, belief, loyalty and influence.</li>
+        </ul>
+        <p>This is the base state the generative conditions produce. It isn&rsquo;t yet hostile, but it is already zero-sum: what one gains, another can&rsquo;t have.</p>
+        <p><strong>Conflict:</strong> competition escalated into direct opposition.</p>
+        <ul>
+          <li><em>Over matter:</em> resource wars, trade wars, sanctions, sabotage.</li>
+          <li><em>Over mind:</em> culture wars, holy wars, ideological and information warfare.</li>
+        </ul>
+        <p>Conflict starts when outperforming a rival stops working and defeating them looks cheaper.</p>
+        <p><strong>Control:</strong> capturing the points where value and meaning are decided.</p>
+        <ul>
+          <li><em>Over matter:</em> monopoly, enclosure, chokepoints, ownership of the means of production.</li>
+          <li><em>Over mind:</em> censorship, propaganda, ownership of the channels of meaning.</li>
+        </ul>
+        <p>Control is what conflict wins. It turns one victory into a lasting position.</p>
+        <p><strong>Conversion:</strong> remaking the other in your own image.</p>
+        <ul>
+          <li><em>Over matter:</em> commons into property, nature into capital, people into labour. This is C&eacute;saire&rsquo;s <em>thingification</em>.</li>
+          <li><em>Over mind:</em> proselytism, assimilation, ideological recruitment.</li>
+        </ul>
+        <p>Conversion makes control last, because the converted maintain the system themselves. It is also extermination&rsquo;s memetic form: the other survives, but no longer <em>as other</em>.</p>
       </div>
     </section>
   </main>
