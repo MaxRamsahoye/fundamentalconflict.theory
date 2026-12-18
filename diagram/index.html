@@ -417,7 +417,14 @@
       grid-template-rows: auto minmax(236px, auto) minmax(236px, auto);
       max-width: calc(760px + var(--w-label));
     }
-    @media (min-width: 1340px), (min-width: 1120px) and (max-width: 1180px) {
+    /* with the Worlds shown, the whole column (the page's title and
+       description too) is the text's, centred on the page */
+    body[data-view="worlds"] .diagram-top.wide-top,
+    body[data-view="worlds"] #worlds {
+      width: auto;
+      margin-left: 0;
+    }
+    @media (min-width: 1080px) {
       .worlds {
         margin-left: calc(-1 * var(--w-label));
       }
@@ -910,6 +917,7 @@
       var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
       function show(id, push) {
         var tab = document.getElementById('tab-' + id) || tabs[0];
+        document.body.setAttribute('data-view', tab.getAttribute('aria-controls'));
         tabs.forEach(function (t) {
           var on = t === tab;
           t.setAttribute('aria-selected', on ? 'true' : 'false');
