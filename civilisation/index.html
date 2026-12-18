@@ -525,8 +525,8 @@
         var noun = which === 'X' ? 'imperatives' : which === 'C' ? 'dynamics' : 'dimensions';
         var parts = [].slice.call(root.querySelectorAll('[data-part]'));
         // the panel is never empty: until a part is chosen, the table's
-        // introduction shows (the table is dimmed only for a part chosen)
-        var def = parts[0], hover = null, sel = def;
+        // first row shows (the table is dimmed only for a part chosen)
+        var def = root.querySelector('tbody th[data-part]'), hover = null, sel = def;
         parts.forEach(function (el) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', 'false'); });
 
         function about(k) { var a = document.querySelector('[data-about="' + k + '"]'); return !a ? '' : a.tagName === 'P' ? a.outerHTML.replace(/ data-about="[^"]*"/, '') : a.innerHTML; }
