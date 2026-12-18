@@ -695,25 +695,21 @@
       outline-offset: -1.5px;
     }
     /* by risk: red, amber, green, as the matrix */
-    #worlds .d-panel.risk[data-tone] {
+    #worlds .d-panel.risk[data-tone]:not([data-tone="n"]) {
       color: var(--canvas-ink);
       outline: 0;
     }
-    #worlds .d-panel.risk[data-tone] :is(.d-label, .p-source, .p-links, .p-related button) {
+    #worlds .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
       color: var(--muted);
     }
-    #worlds .d-panel.risk[data-tone] :is(.p-title, .p-related button:hover, a) {
+    #worlds .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.p-title, .p-related button:hover, a) {
       color: var(--canvas-ink);
     }
-    #worlds .d-panel.risk[data-tone] .p-quote {
+    #worlds .d-panel.risk[data-tone]:not([data-tone="n"]) .p-quote {
       border-color: var(--d-line);
     }
-    /* (a part not a world: navy, as World A, in the site's colours; the
-       panel's own gold wash by risk) */
-    #worlds .d-panel.risk[data-tone="n"] {
-      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
-      box-shadow: inset 0 -2px 0 var(--d-accent);
-    }
+    /* (a part not a world: navy, as World A in the site's colours, by
+       either colouring) */
     #worlds .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
     #worlds .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
     #worlds .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
