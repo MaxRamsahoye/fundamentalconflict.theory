@@ -409,11 +409,11 @@
 
     /* ---------- the worlds: two conditions crossed, four world-conditions ---------- */
     /* with the Worlds shown, the whole column (the page's title and
-       description too) widens to 920px, centred on the page; the matrix
+       description too) widens to 816px, centred on the page; the matrix
        is as wide as the column, its left edge on the text's, and where
        there is room its row labels hang in the margin to the left */
     body {
-      --worlds-col: min(920px, 100vw - 48px);
+      --worlds-col: min(816px, 100vw - 48px);
     }
     body[data-view="worlds"] .diagram-top.wide-top,
     body[data-view="worlds"] #worlds {
@@ -427,9 +427,9 @@
       --w-label: 130px;
       display: grid;
       grid-template-columns: var(--w-label) minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: auto minmax(290px, auto) minmax(290px, auto);
+      grid-template-rows: auto minmax(263px, auto) minmax(263px, auto);
     }
-    @media (min-width: 1240px) {
+    @media (min-width: 1140px) {
       .worlds {
         margin-left: calc(-1 * var(--w-label));
       }
@@ -440,7 +440,7 @@
       color: var(--canvas-ink);
     }
     .w-col {
-      padding: 0 0 14px 34px;
+      padding: 0 0 14px 30px;
     }
     .w-row {
       align-self: center;
@@ -450,29 +450,29 @@
     .w-cell {
       position: relative;
       box-sizing: border-box;
-      padding: 34px;
+      padding: 30px;
       border: 1px solid var(--d-line);
       margin: 0 -1px -1px 0;
     }
     .w-letter {
       display: block;
       font-family: var(--sans);
-      font-size: 68px;
+      font-size: 58px;
       font-weight: 300;
       line-height: 1;
       color: var(--d-accent);
     }
     .w-name {
-      margin: 22px 0 0;
+      margin: 20px 0 0;
       font-family: var(--sans);
-      font-size: 25px;
+      font-size: 22.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
     .w-dyn {
-      margin: 8px 0 0;
-      font-size: 20px;
+      margin: 7px 0 0;
+      font-size: 19px;
       line-height: 1.35;
     }
     .w-risk {
@@ -518,7 +518,7 @@
     }
     .w-moves p {
       margin: 0;
-      padding: 0 20px 0 34px;
+      padding: 0 20px 0 30px;
     }
     .w-text {
       max-width: 760px;
