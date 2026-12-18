@@ -668,56 +668,6 @@
     .w-text.risk .w-ref-bc { color: var(--risk-mid); }
     .w-text.risk .w-ref-d { color: var(--risk-low); }
 
-    /* the Worlds' panel, with a world chosen, takes that world's colours */
-    #worlds .d-panel[data-tone] {
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) {
-      background: var(--d-deep);
-      color: var(--d-deep-ink);
-      box-shadow: inset 0 -2px 0 #f2c14e;
-    }
-    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
-      color: color-mix(in srgb, var(--d-deep-ink) 72%, transparent);
-    }
-    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.p-title, .p-related button:hover, a) {
-      color: var(--d-deep-ink);
-    }
-    #worlds .d-panel:is([data-tone="a"], [data-tone="n"]) .p-quote {
-      border-color: rgba(244, 238, 223, 0.35);
-    }
-    #worlds .d-panel:is([data-tone="b"], [data-tone="c"]) {
-      background: var(--d-mid);
-    }
-    #worlds .d-panel[data-tone="d"] {
-      background: var(--d-soft);
-      outline: 1.5px dashed var(--d-accent);
-      outline-offset: -1.5px;
-    }
-    /* by risk: red, amber, green, as the matrix */
-    #worlds .d-panel.risk[data-tone] {
-      color: var(--canvas-ink);
-      outline: 0;
-    }
-    #worlds .d-panel.risk[data-tone] :is(.d-label, .p-source, .p-links, .p-related button) {
-      color: var(--muted);
-    }
-    #worlds .d-panel.risk[data-tone] :is(.p-title, .p-related button:hover, a) {
-      color: var(--canvas-ink);
-    }
-    #worlds .d-panel.risk[data-tone] .p-quote {
-      border-color: var(--d-line);
-    }
-    /* (a part not a world: navy, as World A, in the site's colours; the
-       panel's own gold wash by risk) */
-    #worlds .d-panel.risk[data-tone="n"] {
-      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
-      box-shadow: inset 0 -2px 0 var(--d-accent);
-    }
-    #worlds .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
-    #worlds .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
-    #worlds .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
-
     /* ---------- every part of a diagram can be hovered and selected;
        its material shows in the panel below ---------- */
     [data-part] {
@@ -944,6 +894,70 @@
       }
       .typology col.t-head { width: 28%; }
     }
+    /* ---------- the panel's colours, the same on every page: a part
+       with a fill of its own lends the panel that fill (navy, mid, soft;
+       by risk on the Worlds); any other part gives the panel navy, or on
+       the dark theme the panel's own gold wash ---------- */
+    .d-panel[data-tone] {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) {
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+      box-shadow: inset 0 -2px 0 #f2c14e;
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: color-mix(in srgb, var(--d-deep-ink) 72%, transparent);
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--d-deep-ink);
+    }
+    html .d-panel:is([data-tone="a"], [data-tone="n"]) .p-quote {
+      border-color: rgba(244, 238, 223, 0.35);
+    }
+    html .d-panel:is([data-tone="b"], [data-tone="c"]) {
+      background: var(--d-mid);
+    }
+    html .d-panel[data-tone="s"] {
+      background: var(--d-soft);
+    }
+    html .d-panel[data-tone="d"] {
+      background: var(--d-soft);
+      outline: 1.5px dashed var(--d-accent);
+      outline-offset: -1.5px;
+    }
+    /* by risk (the Worlds): red, amber, green, as the matrix */
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) {
+      color: var(--canvas-ink);
+      outline: 0;
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    html .d-panel.risk[data-tone]:not([data-tone="n"]) .p-quote {
+      border-color: var(--d-line);
+    }
+    html .d-panel.risk[data-tone="a"] { background: var(--risk-high-bg); box-shadow: inset 0 -2px 0 var(--risk-high); }
+    html .d-panel.risk:is([data-tone="b"], [data-tone="c"]) { background: var(--risk-mid-bg); box-shadow: inset 0 -2px 0 var(--risk-mid); }
+    html .d-panel.risk[data-tone="d"] { background: var(--risk-low-bg); box-shadow: inset 0 -2px 0 var(--risk-low); }
+    /* on the dark theme, a part without a fill keeps the panel's gold wash */
+    html[data-theme="dark"] .d-panel[data-tone="n"] {
+      background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+      box-shadow: inset 0 -2px 0 var(--d-accent);
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] :is(.d-label, .p-source, .p-links, .p-related button) {
+      color: var(--muted);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] :is(.p-title, .p-cell, .p-related button:hover, a) {
+      color: var(--canvas-ink);
+    }
+    html[data-theme="dark"] .d-panel[data-tone="n"] .p-quote {
+      border-color: var(--d-line);
+    }
   </style>
 </head>
 <body class="no-band">
@@ -1157,6 +1171,14 @@
           el.setAttribute('aria-pressed', 'false');
         });
 
+        // a part's own fill, as the panel's colours take it
+        function toneOf(el) {
+          if (el.closest('.c-root')) return 'a';
+          if (el.closest('.c-exit') && el.classList.contains('c-box')) return 'd';
+          if (el.classList.contains('l-tier')) return ['s', 'b', 'a'][[].indexOf.call(el.parentNode.querySelectorAll(':scope > .l-tier'), el)] || 'n';
+          if (el.classList.contains('t-fct')) return 's';
+          return 'n';
+        }
         function cellsOf(el) {
           // in a table: a row's heading takes its row, a column's its column
           if (root.tagName !== 'TABLE') return [];
@@ -1213,9 +1235,8 @@
             el.classList.toggle('is-rel', dim && rel.indexOf(el) > -1 && el !== on);
             el.setAttribute('aria-pressed', el === sel ? 'true' : 'false');
           });
-          // a world chosen lends the panel its own colours
-          var tone = (sel.className.match(/\bw-([abcd])\b/) || [])[1] || (root.classList.contains('worlds') ? 'n' : '');
-          if (tone) panel.dataset.tone = tone; else delete panel.dataset.tone;
+          // the panel takes the colours of the part chosen (see the style)
+          panel.dataset.tone = toneOf(sel);
           // (the panel follows the selection alone: were it to follow the
           // pointer, its changing height could move the diagram under it)
           var html = material(sel);
