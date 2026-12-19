@@ -1286,6 +1286,12 @@
           return out;
         }
         function related(el) {
+          // a theory's column in the Theories table: that column alone, and
+          // the row's category on the left, never the other theory's column
+          if (el.closest('#responses') && /^(bop|fct)$/.test(el.dataset.part)) {
+            var th = el.tagName === 'TD' && el.parentNode.querySelector('th[data-part]');
+            return parts.filter(function (o) { return o !== el && o.dataset.part === el.dataset.part; }).concat(th ? [th] : []);
+          }
           var keys = (C[el.dataset.part] || {}).r || [];
           var out = parts.filter(function (o) { return o !== el && (keys.indexOf(o.dataset.part) > -1 || o.dataset.part === el.dataset.part); });
           return out.concat(cellsOf(el).filter(function (c) { return c.hasAttribute('data-part'); }));
