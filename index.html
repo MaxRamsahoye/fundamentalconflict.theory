@@ -1964,6 +1964,14 @@
       max-width: 100%;
     }
 
+    /* side by side, the left section sits further out to the left: up to
+       120px, always at least 40px from the window's edge */
+    @media (min-width: 1001px) {
+      .footer-head {
+        margin-left: calc(-1 * max(0px, min(120px, (100vw - var(--text-column) - 120px) / 2 - 40px)));
+      }
+    }
+
     .site-footer .footer-inner .footer-subtitle {
       margin-bottom: 20px;
       font-family: var(--serif);
