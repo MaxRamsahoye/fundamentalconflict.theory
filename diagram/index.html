@@ -1572,11 +1572,14 @@
       });
     })();
 
-    // the tabs: one view at a time, kept in the address (#levels, …)
+    // the tabs: one view at a time, kept in the address (#diagnosis, …)
     (function () {
       var tabs = [].slice.call(document.querySelectorAll('.view-tabs [role="tab"]'));
+      // each view's address is its short title (#model, #diagnosis, …); the
+      // older ones (#chain, #levels, #responses) still lead to their views
+      function slug(t) { return t.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
       function show(id, push) {
-        var tab = document.getElementById('tab-' + id) || tabs[0];
+        var tab = tabs.filter(function (t) { return slug(t) === id; })[0] || document.getElementById('tab-' + id) || tabs[0];
         document.body.setAttribute('data-view', tab.getAttribute('aria-controls'));
         // the diagram's name is the page's title
         var name = tab.textContent.trim();
@@ -1588,7 +1591,7 @@
           t.tabIndex = on ? 0 : -1;
           document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
-        if (push) history.replaceState(null, '', tab === tabs[0] ? location.pathname + location.search : '#' + tab.getAttribute('aria-controls'));
+        if (push) history.replaceState(null, '', tab === tabs[0] ? location.pathname + location.search : '#' + slug(tab));
         return tab;
       }
       tabs.forEach(function (t, i) {
@@ -1603,7 +1606,11 @@
       });
       // (the Worlds, once a view here, now have their own page)
       if (location.hash === '#worlds') location.replace('../worlds/');
-      function fromHash() { show(location.hash.slice(1), false); }
+      function fromHash() {
+        var tab = show(location.hash.slice(1), false);
+        // an older address is rewritten as the new one
+        if (location.hash && location.hash.slice(1) !== slug(tab) && tab !== tabs[0]) history.replaceState(null, '', '#' + slug(tab));
+      }
       window.addEventListener('hashchange', fromHash);
       fromHash();
     })();
