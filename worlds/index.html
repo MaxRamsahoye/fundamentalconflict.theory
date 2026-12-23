@@ -516,17 +516,26 @@
       font-style: italic;
       color: var(--muted);
     }
-    /* each line on one line: smaller type where its half is too narrow */
+    /* each line under its own column (moving right under D, moving down
+       under B), on one line: smaller type where the column is too narrow */
     .w-moves {
       container-type: inline-size;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 6px;
     }
     .w-moves p {
       margin: 0;
-      padding: 0 0 0 30px;
+      padding: 0 8px 0 30px;
       white-space: nowrap;
-      font-size: min(16px, (100cqi - 32px) * 0.0445);
+      font-size: clamp(12px, (50cqi - 40px) * 0.0445, 16px);
+    }
+    /* too narrow for the two side by side: one under the other */
+    @media (max-width: 840px) {
+      .w-moves {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 6px;
+      }
+      .w-moves p {
+        font-size: min(16px, (100cqi - 40px) * 0.0445);
+      }
     }
     /* the text, with the description, above the diagram */
     .w-text {
@@ -585,6 +594,7 @@
       }
       .w-moves p {
         padding: 0;
+        white-space: nowrap;
         font-size: min(16px, 100cqi * 0.0445);
       }
       .w-text p {
@@ -599,9 +609,9 @@
       }
       #worlds {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px);
+        grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 440px);
         padding-bottom: 96px;
-        column-gap: 64px;
+        column-gap: 48px;
         align-items: start;
       }
       #worlds > .w-colours {
@@ -613,7 +623,7 @@
         grid-column: 1;
         grid-row: 2;
         margin-left: 0;
-        --w-label: 140px;
+        --w-label: 124px;
         grid-template-rows: auto minmax(240px, auto) minmax(240px, auto);
       }
       /* the panel beside the matrix, centred on it, as tall as its text */
@@ -626,7 +636,8 @@
         padding: 32px 34px 34px;
       }
       .worlds .w-row {
-        padding-right: 24px;
+        padding-right: 16px;
+        white-space: nowrap;
       }
       .worlds .w-col {
         padding: 0 0 18px 22px;
@@ -649,13 +660,10 @@
         font-size: 11px;
       }
       /* the two lines one under the other, each on one line */
-      .worlds .w-moves {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 6px;
-      }
       .worlds .w-moves p {
-        padding: 0 0 0 22px;
-        font-size: min(16px, (100cqi - 24px) * 0.0445);
+        padding: 0 8px 0 22px;
+        padding: 0 6px 0 18px;
+        font-size: clamp(12px, (50cqi - 26px) * 0.0445, 16px);
       }
       body[data-view="worlds"] .diagram-top .w-text {
         max-width: 900px;
