@@ -422,6 +422,87 @@
       grid-column: auto;
       height: 56px;
     }
+    /* the Theories diagram: the chain down the middle, each theory beside
+       the stage it addresses, an arrow pointing into it */
+    .th-chain {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      column-gap: 56px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .th-head {
+      margin: 0 0 14px;
+      text-align: center;
+    }
+    .th-head-fct {
+      color: var(--d-accent);
+    }
+    .th-spine.th-root {
+      border-color: var(--d-deep);
+      background: var(--d-deep);
+      color: var(--d-deep-ink);
+    }
+    .th-spine.th-risk {
+      border-color: var(--d-accent);
+    }
+    .th-fct {
+      border-style: dashed;
+      border-color: var(--d-accent);
+      background: var(--d-soft);
+    }
+    .th-side {
+      position: relative;
+    }
+    /* the arrow from a theory into its stage, across the gap */
+    .th-side::before,
+    .th-side::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+    }
+    .th-side::before {
+      width: 44px;
+      border-top: 1.5px solid var(--d-line);
+    }
+    .th-side::after {
+      width: 8px;
+      height: 8px;
+      border-top: 1.5px solid var(--d-line);
+      border-right: 1.5px solid var(--d-line);
+    }
+    .th-fct::before { right: calc(100% + 4px); }
+    .th-fct::after { right: calc(100% + 39px); transform: translateY(-50%) rotate(-135deg); margin-top: 1px; }
+    .th-bop::before { left: calc(100% + 4px); }
+    .th-bop::after { left: calc(100% + 39px); transform: translateY(-50%) rotate(45deg); margin-top: 1px; }
+    .th-arrow {
+      grid-column: auto;
+    }
+    .th-tag {
+      display: none;
+    }
+    @media (max-width: 760px) {
+      .th-chain {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .th-head, .th-gap {
+        display: none;
+      }
+      .th-side {
+        margin: 12px 0 0;
+      }
+      .th-side::before, .th-side::after {
+        display: none;
+      }
+      /* the stage first, then the theory that addresses it */
+      .th-chain > * {
+        order: var(--o, 0);
+      }
+      .th-tag {
+        display: block;
+        margin-bottom: 6px;
+      }
+    }
     .c-break {
       grid-column: 1 / -1;
       height: 56px;
@@ -1252,6 +1333,32 @@
 
     <section class="d-view" id="responses" role="tabpanel" aria-labelledby="tab-responses" hidden>
       <p class="view-desc">Balance of power theory, the orthodox realist response to multi-polar dynamics, and the response of fundamental conflict theory.</p>
+      <div class="dom-wrap">
+      <div class="th-chain" role="figure" aria-label="Where the two theories act on the chain: fundamental conflict theory addresses the generative conditions, material scarcity and cultural divergence, aiming to exit them; balance of power theory addresses the multi-polar dynamics they generate, aiming to stabilise them; with increasingly powerful AI, those dynamics pose existential risks">
+        <p class="th-head d-label">Balance of power theory</p>
+        <p class="th-head th-mid d-label">The chain</p>
+        <p class="th-head th-head-fct d-label">Fundamental conflict theory</p>
+
+        <div class="th-gap"></div>
+        <div class="c-box th-spine th-root" data-part="generative-conditions" style="--o: 1">Generative conditions<small>material scarcity &amp; cultural divergence</small></div>
+        <div class="c-box th-side th-fct" data-part="fct" style="--o: 2"><span class="th-tag d-label">Fundamental conflict theory</span>Exit them<small>post-scarcity &amp; cultural convergence</small></div>
+
+        <div class="th-gap"></div>
+        <div class="c-arrow th-arrow" style="--o: 3"><span>generate</span></div>
+        <div class="th-gap"></div>
+
+        <div class="c-box th-side th-bop" data-part="bop" style="--o: 5"><span class="th-tag d-label">Balance of power theory</span>Stabilise them<small>new post-AGI civilisational equilibria</small></div>
+        <div class="c-box th-spine" data-part="multipolar" style="--o: 4">Multi-polar dynamics<small>kinetic, memetic &amp; economic</small></div>
+        <div class="th-gap"></div>
+
+        <div class="th-gap"></div>
+        <div class="c-arrow c-ai th-arrow" style="--o: 6"><span>with increasingly powerful AI</span></div>
+        <div class="th-gap"></div>
+
+        <div class="th-gap"></div>
+        <div class="c-box th-spine th-risk" data-part="risks" style="--o: 7">Existential risks</div>
+        <div class="th-gap"></div>
+      </div>
       <table class="typology">
         <colgroup><col class="t-head"><col><col></colgroup>
         <thead>
@@ -1264,6 +1371,7 @@
           <tr><th scope="row" data-part="row">Exit condition</th><td data-part="bop" data-cell>Supranational institutions and agent architectures</td><td class="t-fct" data-part="fct" data-cell>Post-scarcity and cultural convergence</td></tr>
         </tbody>
       </table>
+      </div>
       <div class="d-panel" aria-live="polite"></div>
     </section>
     </div>
