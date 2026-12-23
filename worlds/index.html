@@ -420,7 +420,7 @@
       width: var(--worlds-col);
       margin-left: calc((100% - var(--worlds-col)) / 2);
     }
-    body[data-view="worlds"] :is(.diagram-desc, #worlds > *, .d-panel) {
+    body[data-view="worlds"] :is(#worlds > *, .d-panel) {
       max-width: none;
     }
     .worlds {
@@ -537,15 +537,15 @@
         font-size: min(16px, (100cqi - 40px) * 0.0445);
       }
     }
-    /* the text, with the description, above the diagram */
+    /* the text is the page's subtitle, above the diagram */
     .w-text {
       max-width: 760px;
-      margin: 28px 0 0;
+      margin: 0;
     }
     .w-text p {
-      margin: 0 0 16px;
-      font-size: 19px;
-      line-height: 1.5;
+      margin: 0 0 14px;
+      font-size: 21px;
+      line-height: 1.4;
     }
     .w-text p:last-child {
       margin-bottom: 0;
@@ -1099,8 +1099,7 @@
   <main class="page-main">
     <div class="diagram-top wide-top">
     <h1 class="page-title"><a class="heading-link title-top" href="#">Four Possible World-Conditions</a></h1>
-    <p class="diagram-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
-    <div class="w-text">
+    <div class="diagram-desc w-text">
       <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>. Each condition has its own generative dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
       <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero. Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
     </div>
