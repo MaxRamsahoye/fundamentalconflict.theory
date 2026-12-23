@@ -1204,6 +1204,10 @@
       font-weight: 400;
       color: inherit;
     }
+    /* no extra room under the panel's last line */
+    .d-panel > :last-child {
+      margin-bottom: 0;
+    }
     @media (max-width: 760px) {
       .d-panel .p-title { font-size: 19px; }
     }

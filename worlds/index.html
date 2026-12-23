@@ -612,13 +612,12 @@
         --w-label: 140px;
         grid-template-rows: auto minmax(200px, auto) minmax(200px, auto);
       }
-      /* the panel beside the matrix, centred on it, taller and wider */
+      /* the panel beside the matrix, centred on it, as tall as its text */
       #worlds > .d-panel {
         grid-column: 1;
         grid-row: 2;
         align-self: center;
         box-sizing: border-box;
-        min-height: 420px;
         margin: 0;
         padding: 32px 34px 34px;
       }
@@ -1055,6 +1054,10 @@
       font-size: 11px;
       font-weight: 400;
       color: inherit;
+    }
+    /* no extra room under the panel's last line */
+    .d-panel > :last-child {
+      margin-bottom: 0;
     }
     @media (max-width: 760px) {
       .d-panel .p-title { font-size: 19px; }
