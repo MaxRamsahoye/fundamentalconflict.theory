@@ -527,6 +527,19 @@
       white-space: nowrap;
       font-size: clamp(12px, (50cqi - 40px) * 0.0445, 16px);
     }
+    /* the title and the text start at the quadrants' left edge, past the
+       row labels (150px; 124px with the panel beside the matrix) */
+    @media (min-width: 761px) {
+      body[data-view="worlds"] .diagram-top.wide-top {
+        box-sizing: border-box;
+        padding-left: 150px;
+      }
+    }
+    @media (min-width: 1180px) {
+      body[data-view="worlds"] .diagram-top.wide-top {
+        padding-left: 124px;
+      }
+    }
     /* too narrow for the two side by side: one under the other */
     @media (max-width: 840px) {
       .w-moves {
