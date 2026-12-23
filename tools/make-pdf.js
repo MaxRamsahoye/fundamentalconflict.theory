@@ -87,9 +87,6 @@ const CSS = `
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
-  /* (the Kennedy quote's two lines, with the Introduction, keep to one page) */
-  .article-start h2 { margin-top: 22pt; }
-  .article-start p { margin-bottom: 8pt; }
   .overview-keywords { margin-top: 26pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 9pt; letter-spacing: 0.02em; }
   ul { margin: 6pt 0 10pt; padding: 0; list-style: none; }
   li { margin: 0 0 4pt; padding-left: 1.3em; text-indent: -1.3em; }
@@ -112,7 +109,11 @@ const CSS = `
   .epigraph figcaption { margin-top: 11pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #777; }
   /* the Introduction's epigraph, above its heading, with room on both sides;
      the heading a little smaller than the others */
-  #intro > .epigraph:first-child { margin-top: 0; margin-bottom: 30pt; }
+  /* the Introduction's epigraph (Kennedy) on a page of its own, centred on it */
+  #intro > .epigraph:first-child {
+    margin: 0; min-height: 250mm; break-after: page;
+    display: flex; flex-direction: column; justify-content: center;
+  }
   #intro > .epigraph + h2 { margin-top: 0; font-size: 18pt; }
   /* the quotations in the notes, set off on lines of their own */
   .sn-q { display: block; margin: 3pt 0 3pt 1.2em; font-style: italic; }
