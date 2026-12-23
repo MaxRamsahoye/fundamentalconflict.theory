@@ -454,6 +454,11 @@
     .th-side {
       position: relative;
     }
+    /* a theory's card, without an arrow into the chain */
+    .th-card {
+      min-height: 0;
+      align-self: stretch;
+    }
     /* the arrow from a theory into its stage, across the gap */
     .th-side::before,
     .th-side::after {
@@ -488,7 +493,8 @@
       .th-head, .th-gap {
         display: none;
       }
-      .th-side {
+      .th-side,
+      .th-card {
         margin: 12px 0 0;
       }
       .th-side::before, .th-side::after {
@@ -1349,15 +1355,15 @@
 
         <div class="c-box th-side th-bop" data-part="bop" style="--o: 5"><span class="th-tag d-label">Balance of power theory</span>Stabilise them<small>new post-AGI civilisational equilibria</small></div>
         <div class="c-box th-spine" data-part="multipolar" style="--o: 4">Multi-polar dynamics<small>kinetic, memetic &amp; economic</small></div>
-        <div class="th-gap"></div>
+        <div class="c-box th-card th-fct" data-part="fct" style="--o: 6"><span class="th-tag d-label">Fundamental conflict theory</span>Unipolar steady state</div>
 
         <div class="th-gap"></div>
-        <div class="c-arrow c-ai th-arrow" style="--o: 6"><span>with increasingly powerful AI</span></div>
+        <div class="c-arrow c-ai th-arrow" style="--o: 7"><span>with increasingly powerful AI</span></div>
         <div class="th-gap"></div>
 
-        <div class="th-gap"></div>
-        <div class="c-box th-spine th-risk" data-part="risks" style="--o: 7">Existential risks</div>
-        <div class="th-gap"></div>
+        <div class="c-box th-card th-bop-card" data-part="bop" style="--o: 9"><span class="th-tag d-label">Balance of power theory</span>Existential security</div>
+        <div class="c-box th-spine th-risk" data-part="risks" style="--o: 8">Existential risks</div>
+        <div class="c-box th-card th-fct" data-part="fct" style="--o: 10"><span class="th-tag d-label">Fundamental conflict theory</span>Existential security</div>
       </div>
       <table class="typology">
         <colgroup><col class="t-head"><col><col></colgroup>
