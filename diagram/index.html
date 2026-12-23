@@ -401,6 +401,27 @@
       text-transform: uppercase;
       color: var(--d-accent);
     }
+    /* the Domains diagram: a column for each domain, from the domain down to
+       its risk, above the table */
+    .dom-chain {
+      margin-bottom: 56px;
+    }
+    .dom-chain .c-note {
+      margin: 12px 0 0;
+    }
+    .dom-chain .c-note + .c-arrow {
+      margin-top: 4px;
+    }
+    .c-arrows {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .c-arrows .c-arrow {
+      grid-column: auto;
+      height: 56px;
+    }
     .c-break {
       grid-column: 1 / -1;
       height: 56px;
@@ -423,6 +444,7 @@
         text-align: left;
       }
       .c-arrow,
+      .c-arrows,
       .c-note {
         grid-column: 1;
       }
@@ -436,6 +458,21 @@
       }
       .c-boxes.wrap3 {
         grid-template-columns: minmax(0, 1fr);
+      }
+      /* the Domains diagram keeps its three columns: smaller words */
+      .dom-chain .c-boxes {
+        gap: 8px;
+      }
+      .dom-chain .c-box {
+        padding: 10px 6px;
+        font-size: 14px;
+        hyphens: auto;
+      }
+      .dom-chain .c-box small {
+        font-size: 14px;
+      }
+      .c-arrows {
+        gap: 8px;
       }
     }
 
@@ -1171,6 +1208,32 @@
 
     <section class="d-view" id="domains" role="tabpanel" aria-labelledby="tab-domains" hidden>
       <p class="view-desc">The domains of civilisation’s state of war, the victory condition that increasingly powerful AI enables in each, and the existential risk it poses.</p>
+      <div class="dom-wrap">
+      <div class="chain dom-chain" role="figure" aria-label="In each of the kinetic, memetic and economic domains, increasingly powerful AI enables a victory condition, which poses an existential risk: decisive military advantage and extreme power concentration; psycho-social engineering and desired dystopia; total industry automation and gradual disempowerment">
+        <p class="c-label d-label" data-part="domains">Domains</p>
+        <div class="c-boxes" style="--n: 3">
+          <div class="c-box" data-part="kinetic">Kinetic</div>
+          <div class="c-box" data-part="memetic">Memetic</div>
+          <div class="c-box" data-part="economic">Economic<small>class warfare</small></div>
+        </div>
+        <p class="c-note">inter-group and intra-group rivalry: between separate societies and within a single society</p>
+        <div class="c-arrow c-ai"><span>with increasingly powerful AI</span></div>
+
+        <p class="c-label d-label" data-part="victory-conditions">Victory conditions</p>
+        <div class="c-boxes" style="--n: 3">
+          <div class="c-box" data-part="military-advantage">Decisive military advantage</div>
+          <div class="c-box" data-part="psycho-social">Psycho-social engineering</div>
+          <div class="c-box" data-part="automation">Total industry automation</div>
+        </div>
+        <div class="c-arrows" aria-hidden="true"><div class="c-arrow"><span>posing</span></div><div class="c-arrow"><span>posing</span></div><div class="c-arrow"><span>posing</span></div></div>
+
+        <p class="c-label d-label" data-part="risks">Existential risks</p>
+        <div class="c-boxes c-risk" style="--n: 3">
+          <div class="c-box" data-part="power-concentration">Extreme power concentration</div>
+          <div class="c-box" data-part="dystopia">Desired dystopia</div>
+          <div class="c-box" data-part="disempowerment">Gradual disempowerment<small>leading to a permanent underclass or exterminism</small></div>
+        </div>
+      </div>
       <table class="typology">
         <colgroup><col class="t-head"><col><col></colgroup>
         <thead>
@@ -1183,6 +1246,7 @@
         </tbody>
         <caption>In each domain, rivalry is both inter-group, between separate societies, and intra-group, within a single society.</caption>
       </table>
+      </div>
       <div class="d-panel" aria-live="polite"></div>
     </section>
 
@@ -1263,7 +1327,7 @@
       var HINT = '<p class="p-hint">Select any part of the diagram to read about it here.</p>';
 
       [].forEach.call(document.querySelectorAll('.d-panel'), function (panel) {
-        var root = panel.parentNode.querySelector('.chain, .levels, table, .worlds');
+        var root = panel.parentNode.querySelector('.dom-wrap, .chain, .levels, table, .worlds');
         var parts = [].slice.call(root.querySelectorAll('[data-part]'));
         // the panel is never empty: until a part is chosen, the first part's
         // material shows (the diagram is dimmed only for a part chosen)
@@ -1284,10 +1348,11 @@
         }
         function cellsOf(el) {
           // in a table: a row's heading takes its row, a column's its column
-          if (root.tagName !== 'TABLE') return [];
+          var table = el.closest('table');
+          if (!table) return [];
           var tr = el.parentNode, out = [];
           if (tr.parentNode.tagName === 'THEAD') {
-            [].forEach.call(root.tBodies[0].rows, function (row) { var c = row.cells[el.cellIndex]; if (c) out.push(c); });
+            [].forEach.call(table.tBodies[0].rows, function (row) { var c = row.cells[el.cellIndex]; if (c) out.push(c); });
           } else {
             [].forEach.call(tr.cells, function (c) { if (c !== el) out.push(c); });
           }
@@ -1309,7 +1374,7 @@
           return th ? th.textContent.trim() : '';
         }
         function colLabel(el) {
-          var head = root.tHead && root.tHead.rows[0].cells[el.cellIndex];
+          var table = el.closest('table'), head = table && table.tHead && table.tHead.rows[0].cells[el.cellIndex];
           return head ? head.textContent.trim() : '';
         }
         function material(el) {
