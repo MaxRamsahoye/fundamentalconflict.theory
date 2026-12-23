@@ -112,7 +112,8 @@ const CSS = `
   /* the Introduction's epigraph (Kennedy) on a page of its own, centred on it */
   #intro > .epigraph:first-child {
     margin: 0; min-height: 250mm; break-after: page;
-    display: flex; flex-direction: column; justify-content: center;
+    /* centred on the page both ways, its lines and source left-aligned */
+    display: grid; place-content: center;
   }
   #intro > .epigraph + h2 { margin-top: 0; font-size: 18pt; }
   /* the quotations in the notes, set off on lines of their own */
