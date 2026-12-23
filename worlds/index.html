@@ -592,11 +592,11 @@
        on the right, the text under the matrix */
     @media (min-width: 1180px) {
       body {
-        --worlds-col: min(1200px, 100vw - 96px);
+        --worlds-col: min(1400px, 100vw - 96px);
       }
       #worlds {
         display: grid;
-        grid-template-columns: 440px minmax(0, 1fr);
+        grid-template-columns: clamp(340px, 30vw, 440px) minmax(0, 1fr);
         column-gap: 64px;
         align-items: start;
       }
@@ -610,7 +610,7 @@
         grid-row: 2;
         margin-left: 0;
         --w-label: 140px;
-        grid-template-rows: auto minmax(200px, auto) minmax(200px, auto);
+        grid-template-rows: auto minmax(240px, auto) minmax(240px, auto);
       }
       /* the panel beside the matrix, centred on it, as tall as its text */
       #worlds > .d-panel {
@@ -635,17 +635,17 @@
         padding: 0 0 18px 22px;
       }
       .worlds .w-cell {
-        padding: 22px;
+        padding: 26px;
       }
       .worlds .w-letter {
-        font-size: 44px;
+        font-size: 52px;
       }
       .worlds .w-name {
-        margin-top: 14px;
-        font-size: 19px;
+        margin-top: 16px;
+        font-size: 21px;
       }
       .worlds .w-dyn {
-        font-size: 16px;
+        font-size: 17.5px;
       }
       .worlds .w-risk {
         margin-top: 16px;
@@ -1054,6 +1054,25 @@
       font-size: 11px;
       font-weight: 400;
       color: inherit;
+    }
+    /* the colour switch at the top left, to the right of the back arrow and
+       level with it */
+    #worlds > .w-colours {
+      position: absolute;
+      z-index: 10;
+      top: 27px;
+      left: 84px;
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      #worlds > .w-colours { top: 22px; left: 68px; }
+    }
+    @media (max-width: 600px) {
+      #worlds > .w-colours { top: 18px; }
+    }
+    /* too narrow to sit beside the site's name: back above the matrix */
+    @media (max-width: 380px) {
+      #worlds > .w-colours { position: static; margin: -16px 0 48px; }
     }
     /* no extra room under the panel's last line */
     .d-panel > :last-child {
