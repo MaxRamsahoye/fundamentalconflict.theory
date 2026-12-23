@@ -420,7 +420,7 @@
       width: var(--worlds-col);
       margin-left: calc((100% - var(--worlds-col)) / 2);
     }
-    body[data-view="worlds"] :is(.diagram-desc, #worlds > *, .w-text, .d-panel) {
+    body[data-view="worlds"] :is(.diagram-desc, #worlds > *, .d-panel) {
       max-width: none;
     }
     .worlds {
@@ -528,14 +528,18 @@
       white-space: nowrap;
       font-size: min(16px, (100cqi - 32px) * 0.0445);
     }
+    /* the text, with the description, above the diagram */
     .w-text {
       max-width: 760px;
-      margin: 64px 0 0;
+      margin: 28px 0 0;
     }
     .w-text p {
-      margin: 0 0 20px;
-      font-size: 20px;
+      margin: 0 0 16px;
+      font-size: 19px;
       line-height: 1.5;
+    }
+    .w-text p:last-child {
+      margin-bottom: 0;
     }
     @media (max-width: 760px) {
       .worlds {
@@ -588,15 +592,15 @@
       }
     }
 
-    /* wide screens: the panel on the left, the matrix (at a smaller scale)
-       on the right, the text under the matrix */
+    /* wide screens: the matrix on the left, the panel on the right */
     @media (min-width: 1180px) {
       body {
         --worlds-col: min(1400px, 100vw - 96px);
       }
       #worlds {
         display: grid;
-        grid-template-columns: clamp(340px, 30vw, 440px) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px);
+        padding-bottom: 96px;
         column-gap: 64px;
         align-items: start;
       }
@@ -606,7 +610,7 @@
         margin: 0 0 40px;
       }
       #worlds > .worlds {
-        grid-column: 2;
+        grid-column: 1;
         grid-row: 2;
         margin-left: 0;
         --w-label: 140px;
@@ -614,19 +618,12 @@
       }
       /* the panel beside the matrix, centred on it, as tall as its text */
       #worlds > .d-panel {
-        grid-column: 1;
+        grid-column: 2;
         grid-row: 2;
         align-self: center;
         box-sizing: border-box;
         margin: 0;
         padding: 32px 34px 34px;
-      }
-      /* the text as wide as the two quadrants, under them (past the row
-         labels' 140px) */
-      #worlds > .w-text {
-        grid-column: 2;
-        grid-row: 3;
-        margin: 56px 0 96px 140px;
       }
       .worlds .w-row {
         padding-right: 24px;
@@ -660,8 +657,8 @@
         padding: 0 0 0 22px;
         font-size: min(16px, (100cqi - 24px) * 0.0445);
       }
-      .w-text p {
-        font-size: 18px;
+      body[data-view="worlds"] .diagram-top .w-text {
+        max-width: 900px;
       }
     }
 
@@ -1095,6 +1092,12 @@
     <div class="diagram-top wide-top">
     <h1 class="page-title"><a class="heading-link title-top" href="#">Four Possible World-Conditions</a></h1>
     <p class="diagram-desc">Material scarcity and cultural divergence are fundamental <em>generative conditions</em> of competition, conflict and control.</p>
+    <div class="w-text">
+      <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
+      <p>Each condition has its own generative dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
+      <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
+      <p>Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
+    </div>
     </div>
 
     <section class="d-view" id="worlds">
@@ -1140,12 +1143,6 @@
         </div>
       </div>
       <div class="d-panel" aria-live="polite"></div>
-      <div class="w-text">
-        <p>The four <em>world-conditions</em> cross two generative conditions: whether material goods are <em>scarce</em> or <em>post-scarce</em>, and whether cultures are <em>divergent</em> or <em>convergent</em>.</p>
-        <p>Each condition has its own generative dynamic. Scarcity generates resource competition over matter; divergence generates memetic competition over mind. Where both operate they co-evolve: survival pressure selects for tribal cultures, and tribal identity justifies monopolising resources.</p>
-        <p>In <span class="w-ref-a">World A</span> both dynamics operate and reinforce each other, which makes it the most dangerous. <span class="w-ref-bc">Worlds C and D</span> each remove one condition but not the other, so risk is reduced but not zero.</p>
-        <p>Only <span class="w-ref-d">World B</span> removes both, which is why designing out scarcity and divergence together is a precondition for positive-sum coordination.</p>
-      </div>
     </section>
   </main>
 
