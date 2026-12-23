@@ -1193,6 +1193,20 @@
     html[data-theme="dark"] .d-panel[data-tone="n"] .p-quote {
       border-color: var(--d-line);
     }
+    /* the panel's title and supertitle, smaller; the supertitle lighter
+       and in the panel's own text colour, not grey (the repeated class
+       outranks the tone rules above) */
+    .d-panel .p-title {
+      font-size: 21px;
+    }
+    html .d-panel .p-kind:is(.d-label.d-label.d-label.d-label.d-label) {
+      font-size: 11px;
+      font-weight: 400;
+      color: inherit;
+    }
+    @media (max-width: 760px) {
+      .d-panel .p-title { font-size: 19px; }
+    }
   </style>
 </head>
 <body class="no-band">
