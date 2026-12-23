@@ -87,6 +87,9 @@ const CSS = `
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
+  /* (the Kennedy quote's two lines, with the Introduction, keep to one page) */
+  .article-start h2 { margin-top: 22pt; }
+  .article-start p { margin-bottom: 8pt; }
   .overview-keywords { margin-top: 26pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 9pt; letter-spacing: 0.02em; }
   ul { margin: 6pt 0 10pt; padding: 0; list-style: none; }
   li { margin: 0 0 4pt; padding-left: 1.3em; text-indent: -1.3em; }
