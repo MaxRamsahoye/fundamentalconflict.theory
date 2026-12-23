@@ -605,13 +605,13 @@
     /* wide screens: the matrix on the left, the panel on the right */
     @media (min-width: 1180px) {
       body {
-        --worlds-col: min(1400px, 100vw - 96px);
+        --worlds-col: min(1440px, 100vw - 56px);
       }
       #worlds {
         display: grid;
         grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 440px);
         padding-bottom: 96px;
-        column-gap: 48px;
+        column-gap: 88px;
         align-items: start;
       }
       #worlds > .w-colours {
