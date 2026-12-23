@@ -1591,7 +1591,7 @@
           t.tabIndex = on ? 0 : -1;
           document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
-        if (push) history.replaceState(null, '', tab === tabs[0] ? location.pathname + location.search : '#' + slug(tab));
+        if (push) history.replaceState(null, '', '#' + slug(tab));
         return tab;
       }
       tabs.forEach(function (t, i) {
@@ -1609,7 +1609,7 @@
       function fromHash() {
         var tab = show(location.hash.slice(1), false);
         // an older address is rewritten as the new one
-        if (location.hash && location.hash.slice(1) !== slug(tab) && tab !== tabs[0]) history.replaceState(null, '', '#' + slug(tab));
+        if (location.hash.slice(1) !== slug(tab)) history.replaceState(null, '', location.pathname + location.search + '#' + slug(tab));
       }
       window.addEventListener('hashchange', fromHash);
       fromHash();
