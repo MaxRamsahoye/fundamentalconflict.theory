@@ -2119,11 +2119,16 @@
       }
     }
 
+    /* the project line starts at the article's text column (or just after
+       the site's name, where the window is too narrow for that) */
     .footer-bar {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: max(262px, (100vw - var(--text-column)) / 2 - 40px) minmax(0, 1fr) auto;
       align-items: center;
-      column-gap: 32px;
+      column-gap: 0;
+    }
+    .footer-bar .footer-menu {
+      margin-left: 24px;
     }
 
     .site-footer .footer-bar p {
@@ -2139,7 +2144,7 @@
     .site-footer .footer-bar .footer-author {
       margin: 0;
       font-size: 15px;
-      text-align: center;
+      text-align: left;
       color: color-mix(in srgb, var(--inverse-ink) 70%, var(--inverse-bg));
     }
 
