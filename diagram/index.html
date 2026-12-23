@@ -1495,6 +1495,11 @@
           return out;
         }
         function related(el) {
+          // a stage of the mechanism in the Theories diagram: the whole middle
+          // column, as a theory's card takes its own column
+          if (el.classList.contains('th-spine')) {
+            return parts.filter(function (o) { return o !== el && o.classList.contains('th-spine'); });
+          }
           // a theory's column in the Theories table: that column alone, and
           // the row's category on the left, never the other theory's column
           if (el.closest('#responses') && /^(bop|fct)$/.test(el.dataset.part)) {
