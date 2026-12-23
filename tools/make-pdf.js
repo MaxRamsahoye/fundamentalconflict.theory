@@ -63,7 +63,7 @@ const CSS = `
   @page band { margin: 0; background: #1d2a3a; @bottom-left { content: none; } @bottom-right { content: none; } }
   .band-page {
     page: band; break-before: page; break-inside: avoid;
-    box-sizing: border-box; min-height: 296.5mm; padding: 24mm;
+    box-sizing: border-box; min-height: 296.5mm; padding: 18mm 24mm;
     display: flex; flex-direction: column; justify-content: center;
     background: #1d2a3a; color: #f4eedf;
   }
@@ -76,14 +76,14 @@ const CSS = `
   .band-page section > :last-child { margin-bottom: 0; }
   /* the darker band of the site (Context): edge to edge across its page, in
      the darker shade of the navy */
-  .band-page section.band-alt { margin: 0 -24mm; padding: 16mm 24mm; background: #17222f; }
+  .band-page section.band-alt { margin: 0 -24mm; padding: 12mm 24mm; background: #17222f; }
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 38pt; }
+  .band-page section.band-alt + section { margin-top: 30pt; }
   /* room under the keywords before the Context band */
-  .band-page #overview + section.band-alt { margin-top: 52pt; }
+  .band-page #overview + section.band-alt { margin-top: 36pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
@@ -107,6 +107,7 @@ const CSS = `
   /* the epigraphs, as on the site: italic, set in, their sources below in small type */
   .epigraph { margin: 0 0 22pt 2em; }
   .epigraph blockquote { margin: 0; padding: 0; border: 0; font-size: 15pt; line-height: 1.38; font-style: italic; }
+  .band-page .epigraph blockquote { font-size: 14pt; }
   .epigraph blockquote strong { font-style: italic; }
   .epigraph figcaption { margin-top: 11pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #777; }
   /* the Introduction's epigraph, above its heading, with room on both sides;
@@ -159,14 +160,9 @@ const CSS = `
       title: title.innerHTML,
       titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
       subtitle: q('.article-subtitle').innerHTML,
-      // the Overview and the sections after it in the band: a page for each
-      // headed section, a section without a heading (the opening quote) kept
-      // on the page before it
-      bandPages: sections.slice(0, n).reduce((pages, s) => {
-        if (!pages.length || s.querySelector(':scope > h2')) pages.push([]);
-        pages[pages.length - 1].push(s);
-        return pages;
-      }, []).map(html),
+      // the Overview and the sections after it in the band (the Abstract,
+      // the opening quote and Context) together on a single page
+      bandPages: [html(sections.slice(0, n))],
       rest: html(sections.slice(n)),
       notes: notes,
     };
