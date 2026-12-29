@@ -49,6 +49,7 @@ const CSS = `
      subtitle in semibold ET Bembo */
   .author { margin: 0 0 18pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #8c8c8c; }
   .author a { color: inherit; }
+  .author .wip-status { display: inline-block; margin-left: 8pt; padding: 0.5pt 5pt 0; border: 0.75pt solid #8b6f2d; border-radius: 99pt; font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; color: #8b6f2d; vertical-align: 1pt; }
   h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
   h1 .title-line { display: block; white-space: nowrap; }
   .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }

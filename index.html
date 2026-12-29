@@ -1127,6 +1127,27 @@
       margin: 0 0 32px;
     }
 
+    /* the article's status, a small tag beside the author line */
+    .wip-status {
+      display: inline-block;
+      margin-left: 12px;
+      padding: 2px 8px 1px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-family: var(--mono-caps);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      vertical-align: 2px;
+      white-space: nowrap;
+      color: #8b6f2d;
+    }
+
+    html:is([data-theme="dark"], [data-theme="midnight"]) .wip-status {
+      color: #f2c14e;
+    }
+
     .article-title {
       font-family: 'Inter', sans-serif;
       font-weight: 700;
@@ -2833,7 +2854,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>
+            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="wip-status" title="Work in progress">WIP</span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">Fundamental Conflict Theory:</span><span class="title-line">Generative Conditions of</span><span class="title-line">Multi-Polar Dynamics</span></a></h1>
             <p class="article-subtitle">Zero-sum games and rivalrous agents are emergent from conditions of material scarcity &amp; cultural divergence</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the abstract">
