@@ -39,7 +39,7 @@
       if (localStorage.getItem('fct.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): the cover’s navy by default, or sepia, midnight blue or black
       var band = localStorage.getItem('fct.bandColour') || 'purple';
-      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      if (band !== 'black' && band !== 'white') band = 'purple'; document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>Conflict Theories: An Intellectual History — Fundamental Conflict Theory</title>
@@ -545,6 +545,14 @@
     }
     html[data-theme="dark"] .d-panel[data-tone="n"] .p-quote {
       border-color: var(--d-line);
+    }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
     }
   </style>
 </head>
