@@ -324,7 +324,7 @@
         (function check() {
           var w = Date.now() - since, lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
           if (w >= min && (!ac || ac.state === 'closed' || w > 1400 || (ac.state !== 'running' && w > 600) ||
-              (ac.state === 'running' && ac.currentTime >= end + lat + 0.05))) fn();
+              (ac.state === 'running' && ac.currentTime >= end + lat + 0.02))) fn();
           else setTimeout(check, 30);
         })();
       };
@@ -537,7 +537,7 @@
 
   <a class="site-title" href="../">Fundamental<br>Conflict Theory</a>
 
-  <script src="../assets/site.js?v=1dd97ca8" data-base="../"></script>
+  <script src="../assets/site.js?v=15102b07" data-base="../"></script>
   <script src="../assets/tools.js?v=422bc69d"></script>
 </body>
 </html>
